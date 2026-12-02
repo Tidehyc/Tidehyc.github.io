@@ -624,6 +624,20 @@
           <a href="https://github.com/dolthub/go-mysql-server/pull/4207" target="_blank" rel="noopener" data-i18n="prLink4">PR #4207 (closes dolt#12600) ↗</a>
         </div>
       </article>
+
+      <article class="case">
+        <div class="case-proj">NATS / NATS.GO</div>
+        <h3 data-i18n="c5t">Close() can't interrupt a blocked Object Store read</h3>
+        <div class="case-body">
+          <p data-i18n="c5p"><span class="k">Problem</span>In nats.go's JetStream Object Store, calling Close() on an object result can hang forever: objResult.Read holds the object's lock while it blocks on a network read, so Close() — which needs the same lock — can only wait for the read to time out.</p>
+          <p data-i18n="c5q"><span class="k">Root Cause</span>Read takes the lock first and then calls the blocking net.Conn.Read inside it. Close(), Info(), Error() and the internal error path all queue behind the same lock, and neither cancelling nor closing the connection can interrupt the read while it holds the lock.</p>
+          <p data-i18n="c5r"><span class="k">Fix</span>Snapshot the reader, context and digest state under the lock, do the blocking read outside the lock, then re-lock to update state and propagate errors. The regression test fails reliably on the old code (Close blocked for the full 2-second timeout) and passes with the fix; the reviewer asked for the tests to live in the integration suites instead of new files, and the reworked version was merged.</p>
+        </div>
+        <div class="case-foot">
+          <span class="merged" data-i18n="merged5">Merged · Dec 2, 2026</span>
+          <a href="https://github.com/nats-io/nats.go/pull/2278" target="_blank" rel="noopener" data-i18n="prLink5">PR #2278 (closes #2273) ↗</a>
+        </div>
+      </article>
     </section>
 
     <!-- 动态 -->
@@ -641,6 +655,7 @@
       </div>
 
       <ul class="news">
+        <li><span class="date">2026-12-02</span><span class="txt" data-i18n="news8"><b>PR merged into nats-io/nats.go</b>: fixed a deadlock where Object Store reads held a lock across a blocking network read, blocking Close().</span></li>
         <li><span class="date">2026-11-24</span><span class="txt" data-i18n="news7"><b>Started OrangeAgent</b>: a from-scratch Rust rewrite of my agent harness — first up, the multi-provider streaming layer.</span></li>
         <li><span class="date">2026-11-24</span><span class="txt" data-i18n="news6"><b>PR merged into dolthub/dolt</b>: its SQL engine's ST_GeomFromGeoJSON now returns NULL on a NULL SRID instead of panicking.</span></li>
         <li><span class="date">2026-11-18</span><span class="txt" data-i18n="news1"><b>PR merged into redis/go-redis</b>: fixed false “pool exhausted” errors right after connection re-authentication.</span></li>
@@ -768,6 +783,12 @@
       c4r: "<span class=\"k\">Fix</span>Return NULL early when the SRID is NULL, matching MySQL semantics, with a failing-first regression test that panics on the old code and passes with the fix. The maintainer merged it as-is; a parallel fix a Dolt maintainer had opened for the same issue was closed in its favor.",
       merged4: "Merged · Nov 24, 2026",
       prLink4: "PR #4207 (closes dolt#12600) ↗",
+      c5t: "Close() can't interrupt a blocked Object Store read",
+      c5p: "<span class=\"k\">Problem</span>In nats.go's JetStream Object Store, calling Close() on an object result can hang forever: objResult.Read holds the object's lock while it blocks on a network read, so Close() — which needs the same lock — can only wait for the read to time out.",
+      c5q: "<span class=\"k\">Root Cause</span>Read takes the lock first and then calls the blocking net.Conn.Read inside it. Close(), Info(), Error() and the internal error path all queue behind the same lock, and neither cancelling nor closing the connection can interrupt the read while it holds the lock.",
+      c5r: "<span class=\"k\">Fix</span>Snapshot the reader, context and digest state under the lock, do the blocking read outside the lock, then re-lock to update state and propagate errors. The regression test fails reliably on the old code (Close blocked for the full 2-second timeout) and passes with the fix; the reviewer asked for the tests to live in the integration suites instead of new files, and the reworked version was merged.",
+      merged5: "Merged · Dec 2, 2026",
+      prLink5: "PR #2278 (closes #2273) ↗",
       legendLess: "Less",
       legendMore: "More",
       statTotalLabel: "Contributions (last 6 months)",
@@ -779,6 +800,7 @@
       news5: "<b>PR merged into uber/kraken</b>: re-enabled four TLS client tests that had been skipped since 2019.",
       news6: "<b>PR merged into dolthub/dolt</b>: its SQL engine's ST_GeomFromGeoJSON now returns NULL on a NULL SRID instead of panicking.",
       news7: "<b>Started OrangeAgent</b>: a from-scratch Rust rewrite of my agent harness — first up, the multi-provider streaming layer.",
+      news8: "<b>PR merged into nats-io/nats.go</b>: fixed a deadlock where Object Store reads held a lock across a blocking network read, blocking Close().",
       eventsTitle: "Recent GitHub Activity",
       view1Title: "Reproduce first, then fix.",
       view1Body: "Before opening a PR, reproduce the issue locally, exactly as it happens. If it can't be reproduced, don't rush to a conclusion.",
@@ -862,6 +884,12 @@
       c4r: "<span class=\"k\">修法</span>SRID 为 NULL 时提前返回 NULL，与 MySQL 语义对齐；回归测试先行，在旧代码上稳定 panic、修复后通过。维护者原样合入；Dolt 维护者并行开的同题修复也关掉，改用了这一版。",
       merged4: "已合并 · 2026-11-24",
       prLink4: "PR #4207（关闭 dolt#12600）↗",
+      c5t: "被阻塞的 Object Store 读取，Close() 也打断不了",
+      c5p: "<span class=\"k\">问题</span>在 nats.go 的 JetStream Object Store 里，对 object result 调 Close() 可能永远挂住：objResult.Read 在阻塞等网络数据时还攥着对象锁，Close() 要同一把锁，只能等到读取超时。",
+      c5q: "<span class=\"k\">定位</span>Read 先加锁、再在锁里调阻塞的 net.Conn.Read；Close()、Info()、Error() 和内部的错误上报都要排队等同一把锁，取消和关闭连接都打断不了这段读取。",
+      c5r: "<span class=\"k\">修法</span>锁内只做快照（reader、context、摘要状态），阻塞的读取挪到锁外，读完再加锁更新状态并传递错误。回归测试在旧代码上稳定复现（Close 被堵满 2 秒超时），修复后通过；评审人要求测试放进集成测试套件而不是新建文件，按要求改完后合入。",
+      merged5: "已合并 · 2026-12-02",
+      prLink5: "PR #2278（关闭 #2273）↗",
       legendLess: "少",
       legendMore: "多",
       statTotalLabel: "近半年总贡献",
@@ -873,6 +901,7 @@
       news5: "<b>PR 合并入 uber/kraken</b>：重新启用四个被跳过的 TLS 客户端测试。",
       news6: "<b>PR 合并入 dolthub/dolt</b>：其 SQL 引擎的 ST_GeomFromGeoJSON 遇 NULL SRID 不再 panic，改为返回 NULL。",
       news7: "<b>开工 OrangeAgent</b>：用 Rust 从零重写我的 Agent Harness——先落地多供应商流式层。",
+      news8: "<b>PR 合并入 nats-io/nats.go</b>：修掉 Object Store 读取时持锁阻塞、导致 Close() 死锁的问题。",
       eventsTitle: "GITHUB 最近动态",
       view1Title: "先复现，再修复。",
       view1Body: "提 PR 之前，先在本地把问题原样跑出来。复现不了的问题，不急着下结论。",
