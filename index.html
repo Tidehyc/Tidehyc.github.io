@@ -476,7 +476,7 @@
 
     <!-- 开场白 -->
     <section class="intro" id="intro">
-      <p data-i18n="intro1">I'm Tide, and I've had PRs merged into dolthub/dolt (25k★), redis/go-redis (22k★), and go-task/task (16k★). I'm a Communication Engineering undergrad at Xiamen University (Class of 2028). I started with C++, then moved to Go for backend and open-source work; I build my own projects to learn. Lately, I've been building up cloud-native and platform engineering, and looking for a Go backend internship.</p>
+      <p data-i18n="intro1">I'm Tide, and I've had PRs merged into dolthub/dolt (25k★), redis/go-redis (22k★), and gofr-dev/gofr (21k★). I'm a Communication Engineering undergrad at Xiamen University (Class of 2028). I started with C++, then moved to Go for backend and open-source work; I build my own projects to learn. Lately, I've been building up cloud-native and platform engineering, and looking for a Go backend internship.</p>
     </section>
 
     <!-- Now -->
@@ -638,6 +638,20 @@
           <a href="https://github.com/nats-io/nats.go/pull/2278" target="_blank" rel="noopener" data-i18n="prLink5">PR #2278 (closes #2273) ↗</a>
         </div>
       </article>
+
+      <article class="case">
+        <div class="case-proj">GOFR / GOFR</div>
+        <h3 data-i18n="c6t">A stray Upgrade header could hold a connection open forever</h3>
+        <div class="case-body">
+          <p data-i18n="c6p"><span class="k">Problem</span>In gofr, any request carrying an Upgrade: websocket header was upgraded — even on ordinary routes that never registered a WebSocket handler. The hijacked connection was never closed, because CloseConnection only runs inside the App.WebSocket handler. Repeating the request leaked file descriptors: 500 upgrade requests to a plain route took the process from 6 open fds to 506, and kept climbing until the server could serve nothing at all.</p>
+          <p data-i18n="c6q"><span class="k">Root Cause</span>The upgrade middleware (WSHandlerUpgrade) sat in front of every route and upgraded on the header alone, with no check for whether the route was actually a WebSocket route. Only App.WebSocket-registered handlers ever close a connection, so a hijacked connection on a plain route had no owner and no cleanup path.</p>
+          <p data-i18n="c6r"><span class="k">Fix</span>The first version marked routes by changing Router.Add's signature; the reviewer flagged it as a breaking change, so the marking moved into server setup (routemark.MarkWebSocket, keyed on the mux route name — the same mechanism already used for the catch-all and built-in routes), and the middleware now upgrades only marked routes. The hub key also became a server-generated UUID, so a client-supplied key can no longer overwrite a service connection. The regression test fails reliably on the old code and passes with the fix, under both the default router and GOFR_ROUTER=trie; both required reviews passed, and the PR was merged on Dec 3, 2026.</p>
+        </div>
+        <div class="case-foot">
+          <span class="merged" data-i18n="merged6">Merged · Dec 3, 2026</span>
+          <a href="https://github.com/gofr-dev/gofr/pull/4662" target="_blank" rel="noopener" data-i18n="prLink6">PR #4662 (closes #4635) ↗</a>
+        </div>
+      </article>
     </section>
 
     <!-- 动态 -->
@@ -655,6 +669,7 @@
       </div>
 
       <ul class="news">
+        <li><span class="date">2026-12-03</span><span class="txt" data-i18n="news9"><b>PR merged into gofr-dev/gofr</b>: fixed the WebSocket upgrade middleware hijacking any GET route and leaking file descriptors.</span></li>
         <li><span class="date">2026-12-02</span><span class="txt" data-i18n="news8"><b>PR merged into nats-io/nats.go</b>: fixed a deadlock where Object Store reads held a lock across a blocking network read, blocking Close().</span></li>
         <li><span class="date">2026-11-24</span><span class="txt" data-i18n="news7"><b>Started OrangeAgent</b>: a from-scratch Rust rewrite of my agent harness — first up, the multi-provider streaming layer.</span></li>
         <li><span class="date">2026-11-24</span><span class="txt" data-i18n="news6"><b>PR merged into dolthub/dolt</b>: its SQL engine's ST_GeomFromGeoJSON now returns NULL on a NULL SRID instead of panicking.</span></li>
@@ -722,7 +737,7 @@
       navActivity: "Activity",
       navViews: "Principles",
       navContact: "Contact",
-      intro1: "I'm Tide, and I've had PRs merged into dolthub/dolt (25k★), redis/go-redis (22k★), and go-task/task (16k★). I'm a Communication Engineering undergrad at Xiamen University (Class of 2028). I started with C++, then moved to Go for backend and open-source work; I build my own projects to learn. Lately, I've been building up cloud-native and platform engineering, and looking for a Go backend internship.",
+      intro1: "I'm Tide, and I've had PRs merged into dolthub/dolt (25k★), redis/go-redis (22k★), and gofr-dev/gofr (21k★). I'm a Communication Engineering undergrad at Xiamen University (Class of 2028). I started with C++, then moved to Go for backend and open-source work; I build my own projects to learn. Lately, I've been building up cloud-native and platform engineering, and looking for a Go backend internship.",
       nowTitle: "Now",
       nowUpdated: "Last updated: Nov 2026",
       now1: "<b>Contributing to uber/kraken and other Go open-source projects</b> — when something looks broken, I reproduce it locally first.",
@@ -789,6 +804,12 @@
       c5r: "<span class=\"k\">Fix</span>Snapshot the reader, context and digest state under the lock, do the blocking read outside the lock, then re-lock to update state and propagate errors. The regression test fails reliably on the old code (Close blocked for the full 2-second timeout) and passes with the fix; the reviewer asked for the tests to live in the integration suites instead of new files, and the reworked version was merged.",
       merged5: "Merged · Dec 2, 2026",
       prLink5: "PR #2278 (closes #2273) ↗",
+      c6t: "A stray Upgrade header could hold a connection open forever",
+      c6p: "<span class=\"k\">Problem</span>In gofr, any request carrying an Upgrade: websocket header was upgraded — even on ordinary routes that never registered a WebSocket handler. The hijacked connection was never closed, because CloseConnection only runs inside the App.WebSocket handler. Repeating the request leaked file descriptors: 500 upgrade requests to a plain route took the process from 6 open fds to 506, and kept climbing until the server could serve nothing at all.",
+      c6q: "<span class=\"k\">Root Cause</span>The upgrade middleware (WSHandlerUpgrade) sat in front of every route and upgraded on the header alone, with no check for whether the route was actually a WebSocket route. Only App.WebSocket-registered handlers ever close a connection, so a hijacked connection on a plain route had no owner and no cleanup path.",
+      c6r: "<span class=\"k\">Fix</span>The first version marked routes by changing Router.Add's signature; the reviewer flagged it as a breaking change, so the marking moved into server setup (routemark.MarkWebSocket, keyed on the mux route name — the same mechanism already used for the catch-all and built-in routes), and the middleware now upgrades only marked routes. The hub key also became a server-generated UUID, so a client-supplied key can no longer overwrite a service connection. The regression test fails reliably on the old code and passes with the fix, under both the default router and GOFR_ROUTER=trie; both required reviews passed, and the PR was merged on Dec 3, 2026.",
+      merged6: "Merged · Dec 3, 2026",
+      prLink6: "PR #4662 (closes #4635) ↗",
       legendLess: "Less",
       legendMore: "More",
       statTotalLabel: "Contributions (last 6 months)",
@@ -801,6 +822,7 @@
       news6: "<b>PR merged into dolthub/dolt</b>: its SQL engine's ST_GeomFromGeoJSON now returns NULL on a NULL SRID instead of panicking.",
       news7: "<b>Started OrangeAgent</b>: a from-scratch Rust rewrite of my agent harness — first up, the multi-provider streaming layer.",
       news8: "<b>PR merged into nats-io/nats.go</b>: fixed a deadlock where Object Store reads held a lock across a blocking network read, blocking Close().",
+      news9: "<b>PR merged into gofr-dev/gofr</b>: fixed the WebSocket upgrade middleware hijacking any GET route and leaking file descriptors.",
       eventsTitle: "Recent GitHub Activity",
       view1Title: "Reproduce first, then fix.",
       view1Body: "Before opening a PR, reproduce the issue locally, exactly as it happens. If it can't be reproduced, don't rush to a conclusion.",
@@ -823,7 +845,7 @@
       navActivity: "动态",
       navViews: "观点",
       navContact: "联系",
-      intro1: "我是 Tide，给 dolthub/dolt（25k★）、redis/go-redis（22k★）和 go-task/task（16k★）合并过 PR。目前在厦门大学读通信工程（2028 届），从 C++ 转 Go 搞后端与开源，平时做项目练手。最近在补云原生与平台工程，也在找 Go 后端实习。",
+      intro1: "我是 Tide，给 dolthub/dolt（25k★）、redis/go-redis（22k★）和 gofr-dev/gofr（21k★）合并过 PR。目前在厦门大学读通信工程（2028 届），从 C++ 转 Go 搞后端与开源，平时做项目练手。最近在补云原生与平台工程，也在找 Go 后端实习。",
       nowTitle: "Now · 现在在做的事",
       nowUpdated: "最后更新 2026-11",
       now1: "<b>持续给 uber/kraken 和其他 Go 开源项目贡献代码</b>，有新问题先在本地复现再说。",
@@ -890,6 +912,12 @@
       c5r: "<span class=\"k\">修法</span>锁内只做快照（reader、context、摘要状态），阻塞的读取挪到锁外，读完再加锁更新状态并传递错误。回归测试在旧代码上稳定复现（Close 被堵满 2 秒超时），修复后通过；评审人要求测试放进集成测试套件而不是新建文件，按要求改完后合入。",
       merged5: "已合并 · 2026-12-02",
       prLink5: "PR #2278（关闭 #2273）↗",
+      c6t: "一个多余的 Upgrade 请求头，就能把连接永远占住",
+      c6p: "<span class=\"k\">问题</span>在 gofr 里，任何带 Upgrade: websocket 请求头的请求都会被升级，哪怕是根本没注册 WebSocket 处理器的普通路由。被劫持的连接永远不会关闭，因为 CloseConnection 只在 App.WebSocket 处理器里跑。反复发这种请求会泄漏文件描述符：往一条普通路由发 500 个升级请求，进程的 fd 从 6 涨到 506，而且一直涨，直到服务器什么都响应不了。",
+      c6q: "<span class=\"k\">定位</span>升级中间件（WSHandlerUpgrade）挂在所有路由前面，只看请求头就升级，根本不检查这条路由是不是 WebSocket 路由；只有 App.WebSocket 注册过的处理器才会关闭连接，所以普通路由上被劫持的连接既没有主人，也没有清理路径。",
+      c6r: "<span class=\"k\">修法</span>第一版改的是 Router.Add 的签名，reviewer 指出那是 breaking change，打标才挪到了服务器启动时（routemark.MarkWebSocket，按 mux 路由名，和 catch-all、内置路由用的同一套机制），中间件只升级打过标的路由；hub 的键也改成服务端生成的 UUID，客户端传的 key 再也盖不掉服务端的连接。回归测试在旧代码上稳定失败、在修复后通过，默认路由与 GOFR_ROUTER=trie 下都跑过；两个必需 review 通过后，PR 于 2026 年 12 月 3 日合入。",
+      merged6: "已合并 · 2026-12-03",
+      prLink6: "PR #4662（关闭 #4635）↗",
       legendLess: "少",
       legendMore: "多",
       statTotalLabel: "近半年总贡献",
@@ -902,6 +930,7 @@
       news6: "<b>PR 合并入 dolthub/dolt</b>：其 SQL 引擎的 ST_GeomFromGeoJSON 遇 NULL SRID 不再 panic，改为返回 NULL。",
       news7: "<b>开工 OrangeAgent</b>：用 Rust 从零重写我的 Agent Harness——先落地多供应商流式层。",
       news8: "<b>PR 合并入 nats-io/nats.go</b>：修掉 Object Store 读取时持锁阻塞、导致 Close() 死锁的问题。",
+      news9: "<b>PR 合并入 gofr-dev/gofr</b>：修掉 WebSocket 升级中间件劫持任意 GET 路由、耗尽文件描述符的问题。",
       eventsTitle: "GITHUB 最近动态",
       view1Title: "先复现，再修复。",
       view1Body: "提 PR 之前，先在本地把问题原样跑出来。复现不了的问题，不急着下结论。",
