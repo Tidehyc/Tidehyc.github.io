@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tide · Go Backend · Xiamen University</title>
-<meta id="metaDesc" name="description" content="Tide's homepage — a Xiamen University student building Go backends and contributing to open source: projects, bug-fix case studies, and what I'm doing now.">
+<title>Tide · AI Agent & Go Backend · Xiamen University</title>
+<meta id="metaDesc" name="description" content="Tide's homepage — a Xiamen University student building AI agents and Go backends and contributing to open source: projects, bug-fix case studies, and what I'm doing now.">
 <script>try{var l=localStorage.getItem('tide-lang');if(l==='cn'){document.documentElement.lang='zh-CN';}}catch(e){}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/space-grotesk@latest/index.css">
@@ -452,7 +452,7 @@
   <aside class="sidebar">
     <img class="avatar" id="avatarImg" src="https://github.com/Tidehyc.png" alt="Tide's GitHub avatar" width="104" height="104">
     <h1>Tide</h1>
-    <div class="role" data-i18n="role">Go Backend · Xiamen University</div>
+    <div class="role" data-i18n="role">AI Agent & Go Backend · Xiamen University</div>
     <p class="creed" data-i18n="creed">Reproduce first, then fix.</p>
     <div class="lang-switch" role="group" aria-label="Language">
       <button type="button" id="lang-en">EN</button>
@@ -476,7 +476,7 @@
 
     <!-- 开场白 -->
     <section class="intro" id="intro">
-      <p data-i18n="intro1">I'm Tide, and I've had PRs merged into dolthub/dolt (25k★), redis/go-redis (22k★), and gofr-dev/gofr (21k★). I'm a Communication Engineering undergrad at Xiamen University (Class of 2028). I started with C++, then moved to Go for backend and open-source work; I build my own projects to learn. Lately, I've been building up cloud-native and platform engineering, and looking for a Go backend internship.</p>
+      <p data-i18n="intro1">I'm Tide, and I've had PRs merged into dolthub/dolt (25k★), redis/go-redis (22k★), and gofr-dev/gofr (20k★). I'm a Communication Engineering undergrad at Xiamen University (Class of 2028). I started with C++, then moved to Go for backend and open-source work; I build my own projects to learn. Lately, I've been building up cloud-native and platform engineering, and looking for an AI agent or Go backend internship.</p>
     </section>
 
     <!-- Now -->
@@ -484,7 +484,7 @@
       <div class="now-card">
         <div class="now-head">
           <div class="now-title"><span class="dot">●</span> <span data-i18n="nowTitle">Now</span></div>
-          <div class="now-updated" data-i18n="nowUpdated">Last updated: Nov 2026</div>
+          <div class="now-updated" data-i18n="nowUpdated">Last updated: Dec 2026</div>
         </div>
         <ul>
           <li data-i18n="now1"><b>Contributing to uber/kraken and other Go open-source projects</b> — when something looks broken, I reproduce it locally first.</li>
@@ -514,7 +514,7 @@
         </div>
         <h3><a href="https://github.com/Tidehyc/orangeagent" target="_blank" rel="noopener">orangeagent</a></h3>
         <div class="hook" data-i18n="oaHook">A coding agent that ships as one Rust binary — no runtime to install.</div>
-        <p class="desc" data-i18n="oaDesc">A from-scratch Rust rewrite of my earlier agent harness, organized as a modular Cargo workspace: a multi-provider streaming layer (OpenAI-compatible, Anthropic, Gemini), an event-driven ReAct core, native OS sandboxing (Landlock/Seccomp on Linux, Seatbelt on macOS), and append-only JSONL sessions that can be resumed after a crash. Work in progress — the provider layer landed first, with a streaming chat adapter and VCR record/replay for deterministic tests.</p>
+        <p class="desc" data-i18n="oaDesc">A cache-first coding agent harness with kernel-level sandboxing, written in pure Rust as a model-neutral architecture: one 12.74 MB binary, 8.64 ms cold start, CLI plus UDS/SSE daemon attach and IDE ACP support. Append-only static-prefix context keeps prompt-cache hit rate at 88.4–88.5%; native Landlock + Seccomp sandboxing passed 130/130 escape tests. On SWE-bench Verified (50 tasks, official Docker harness), Pass@1 went from 34% to 48% within a 15-round budget.</p>
         <div class="tags"><span>Rust</span></div>
         <a class="repo-link" href="https://github.com/Tidehyc/orangeagent" target="_blank" rel="noopener" data-i18n="repoLink">GitHub repo ↗</a>
       </article>
@@ -537,7 +537,7 @@
         </div>
         <h3><a href="https://github.com/Tidehyc/gorangefeed" target="_blank" rel="noopener">gorangefeed</a></h3>
         <div class="hook" data-i18n="feedHook">What happens between a short video being posted and it showing up in your feed.</div>
-        <p class="desc" data-i18n="feedDesc">A short-video feed backend spanning publishing → distribution → consumption → interaction → notification. Structured around <b>vertical slices</b>, each stage its own module; split at runtime into a monolithic API and standalone workers, with time-consuming work like notifications routed through asynchronous queues so the request path stays unblocked.</p>
+        <p class="desc" data-i18n="feedDesc">A short-video feed backend spanning publishing → distribution → consumption → interaction → notification. Structured around <b>vertical slices</b>, each stage its own module; split at runtime into a monolithic API and standalone workers, with time-consuming work like notifications routed through asynchronous queues so the request path stays unblocked. Load-tested on an 8-core machine with 100k videos (Dec 2026): guest global feed 3,464 QPS at 64 concurrency (P99 37.9 ms), hot chart 3,632 QPS after an in-process cache added +67% throughput; deep pagination stays at P50 17.5–17.9 ms around page 9,950.</p>
         <div class="tags"><span>Go</span><span>Gin</span><span>MySQL</span><span>Redis</span><span>RabbitMQ</span></div>
         <a class="repo-link" href="https://github.com/Tidehyc/gorangefeed" target="_blank" rel="noopener" data-i18n="repoLink">GitHub repo ↗</a>
       </article>
@@ -570,7 +570,7 @@
       <div class="sec-label"><span data-i18n="secCases">Case Studies — Bugs I've Fixed</span></div>
 
       <article class="case">
-        <div class="case-proj">REDIS / GO-REDIS · 22.2k★</div>
+        <div class="case-proj">REDIS / GO-REDIS · 22.3k★</div>
         <h3 data-i18n="c1t">False “pool exhausted” right after connection re-authentication</h3>
         <div class="case-body">
           <p data-i18n="c1p"><span class="k">Problem</span>With MaxActiveConns set to 1, a connection that has just finished re-authenticating is already idle — yet the very next command can still fail with “connection pool exhausted”. Running a reproduction script against the unfixed code, it hit about 51 times in 1,000 runs under -race.</p>
@@ -598,7 +598,7 @@
       </article>
 
       <article class="case">
-        <div class="case-proj">UBER / KRAKEN · 6.7k★</div>
+        <div class="case-proj">UBER / KRAKEN · 6.8k★</div>
         <h3 data-i18n="c3t">Reviving four TLS client tests that had been skipped for six years</h3>
         <div class="case-body">
           <p data-i18n="c3p"><span class="k">Problem</span>Four TLS client tests in utils/httputil had been skipped since 2019, sitting in the codebase year after year — nobody knew whether they would still pass.</p>
@@ -640,7 +640,7 @@
       </article>
 
       <article class="case">
-        <div class="case-proj">GOFR / GOFR · 20.7k★</div>
+        <div class="case-proj">GOFR / GOFR · 20.8k★</div>
         <h3 data-i18n="c6t">A stray Upgrade header could hold a connection open forever</h3>
         <div class="case-body">
           <p data-i18n="c6p"><span class="k">Problem</span>In gofr, any request carrying an Upgrade: websocket header was upgraded — even on ordinary routes that never registered a WebSocket handler. The hijacked connection was never closed, because CloseConnection only runs inside the App.WebSocket handler. Repeating the request leaked file descriptors: 500 upgrade requests to a plain route took the process from 6 open fds to 506, and kept climbing until the server could serve nothing at all.</p>
@@ -706,7 +706,7 @@
     <!-- 联系 -->
     <section id="contact" class="contact">
       <div class="sec-label"><span data-i18n="secContact">Contact</span></div>
-      <p data-i18n="contactLead">Get in touch about Go, open source, or internship opportunities:</p>
+      <p data-i18n="contactLead">Get in touch about AI agents, Go, open source, or internship opportunities:</p>
       <div class="ways">
         <span><span data-i18n="contactEmailLabel">Email</span> · <a href="mailto:tidehyc3234@163.com">tidehyc3234@163.com</a></span>
         <span>GitHub · <a href="https://github.com/Tidehyc" target="_blank" rel="noopener">@Tidehyc ↗</a></span>
@@ -728,19 +728,19 @@
   /* ================= 双语文案（定稿见 copy-deck.md） ================= */
   var I18N = {
     en: {
-      metaTitle: "Tide · Go Backend · Xiamen University",
-      metaDesc: "Tide's homepage — a Xiamen University student building Go backends and contributing to open source: projects, bug-fix case studies, and what I'm doing now.",
+      metaTitle: "Tide · AI Agent & Go Backend · Xiamen University",
+      metaDesc: "Tide's homepage — a Xiamen University student building AI agents and Go backends and contributing to open source: projects, bug-fix case studies, and what I'm doing now.",
       avatarAlt: "Tide's GitHub avatar",
-      role: "Go Backend · Xiamen University",
+      role: "AI Agent & Go Backend · Xiamen University",
       creed: "Reproduce first, then fix.",
       navProjects: "Projects",
       navCases: "Cases",
       navActivity: "Activity",
       navViews: "Principles",
       navContact: "Contact",
-      intro1: "I'm Tide, and I've had PRs merged into dolthub/dolt (25k★), redis/go-redis (22k★), and gofr-dev/gofr (21k★). I'm a Communication Engineering undergrad at Xiamen University (Class of 2028). I started with C++, then moved to Go for backend and open-source work; I build my own projects to learn. Lately, I've been building up cloud-native and platform engineering, and looking for a Go backend internship.",
+      intro1: "I'm Tide, and I've had PRs merged into dolthub/dolt (25k★), redis/go-redis (22k★), and gofr-dev/gofr (20k★). I'm a Communication Engineering undergrad at Xiamen University (Class of 2028). I started with C++, then moved to Go for backend and open-source work; I build my own projects to learn. Lately, I've been building up cloud-native and platform engineering, and looking for an AI agent or Go backend internship.",
       nowTitle: "Now",
-      nowUpdated: "Last updated: Nov 2026",
+      nowUpdated: "Last updated: Dec 2026",
       now1: "<b>Contributing to uber/kraken and other Go open-source projects</b> — when something looks broken, I reproduce it locally first.",
       now2: "<b>Learning cloud-native and platform engineering</b> — my direction is Go backend + cloud-native.",
       now3: "<b>Building OrangeAgent</b>, a pure-Rust, single-binary coding agent & harness.",
@@ -758,9 +758,9 @@
       oa4Name: "Sandbox",
       oa4Sub: "Landlock · Seatbelt",
       oaHook: "A coding agent that ships as one Rust binary — no runtime to install.",
-      oaDesc: "A from-scratch Rust rewrite of my earlier agent harness, organized as a modular Cargo workspace: a multi-provider streaming layer (OpenAI-compatible, Anthropic, Gemini), an event-driven ReAct core, native OS sandboxing (Landlock/Seccomp on Linux, Seatbelt on macOS), and append-only JSONL sessions that can be resumed after a crash. Work in progress — the provider layer landed first, with a streaming chat adapter and VCR record/replay for deterministic tests.",
+      oaDesc: "A cache-first coding agent harness with kernel-level sandboxing, written in pure Rust as a model-neutral architecture: one 12.74 MB binary, 8.64 ms cold start, CLI plus UDS/SSE daemon attach and IDE ACP support. Append-only static-prefix context keeps prompt-cache hit rate at 88.4–88.5%; native Landlock + Seccomp sandboxing passed 130/130 escape tests. On SWE-bench Verified (50 tasks, official Docker harness), Pass@1 went from 34% to 48% within a 15-round budget.",
       feedHook: "What happens between a short video being posted and it showing up in your feed.",
-      feedDesc: "A short-video feed backend spanning publishing → distribution → consumption → interaction → notification. Structured around <b>vertical slices</b>, each stage its own module; split at runtime into a monolithic API and standalone workers, with time-consuming work like notifications routed through asynchronous queues so the request path stays unblocked.",
+      feedDesc: "A short-video feed backend spanning publishing → distribution → consumption → interaction → notification. Structured around <b>vertical slices</b>, each stage its own module; split at runtime into a monolithic API and standalone workers, with time-consuming work like notifications routed through asynchronous queues so the request path stays unblocked. Load-tested on an 8-core machine with 100k videos (Dec 2026): guest global feed 3,464 QPS at 64 concurrency (P99 37.9 ms), hot chart 3,632 QPS after an in-process cache added +67% throughput; deep pagination stays at P50 17.5–17.9 ms around page 9,950.",
       taskHook: "Tasks written to MySQL don't get lost — if a worker dies, another one picks them up.",
       taskDesc: "An embeddable MySQL transactional task queue for Go services: business data and task rows are written in the same transaction, so once it commits, nothing is lost. Claiming runs on leases plus <b>fencing tokens</b>, so late writes from an old worker get rejected; failures retry with exponential backoff and land in a dead-letter queue once exhausted. Released as <b>v0.1.0</b>, with CI and real-database integration tests. Measured on a dev machine (Oct 2026): 10,000 same-transaction enqueues at 100% integrity, and tasks picked up about 2–3.7 seconds after a worker stopped renewing its lease.",
       tagTaskQueue: "Task Queue",
@@ -832,24 +832,24 @@
       view2Body: "In résumés and PR descriptions, write only what can be verified: every number with a source, every conclusion open to re-checking.",
       view3Title: "Fix once, test forever.",
       view3Body: "Every fix ships with a regression test, so the same problem never gets a second chance.",
-      contactLead: "Get in touch about Go, open source, or internship opportunities:",
+      contactLead: "Get in touch about AI agents, Go, open source, or internship opportunities:",
       contactEmailLabel: "Email",
       footerLeft: "© 2026 Tide · Xiamen"
     },
     cn: {
-      metaTitle: "Tide · 厦门大学 · Go 后端",
-      metaDesc: "Tide 的个人主页：厦门大学在读，Go 后端与开源贡献，项目、修过的 Bug 与近况。",
+      metaTitle: "Tide · 厦门大学 · AI Agent 与 Go 后端",
+      metaDesc: "Tide 的个人主页：厦门大学在读，AI Agent、Go 后端与开源贡献，项目、修过的 Bug 与近况。",
       avatarAlt: "Tide 的 GitHub 头像",
-      role: "厦门大学 · Go 后端",
+      role: "厦门大学 · AI Agent 与 Go 后端",
       creed: "先复现，再动手。",
       navProjects: "项目",
       navCases: "案例",
       navActivity: "动态",
       navViews: "观点",
       navContact: "联系",
-      intro1: "我是 Tide，给 dolthub/dolt（25k★）、redis/go-redis（22k★）和 gofr-dev/gofr（21k★）合并过 PR。目前在厦门大学读通信工程（2028 届），从 C++ 转 Go 搞后端与开源，平时做项目练手。最近在补云原生与平台工程，也在找 Go 后端实习。",
+      intro1: "我是 Tide，给 dolthub/dolt（25k★）、redis/go-redis（22k★）和 gofr-dev/gofr（20k★）合并过 PR。目前在厦门大学读通信工程（2028 届），从 C++ 转 Go 搞后端与开源，平时做项目练手。最近在补云原生与平台工程，也在找 AI Agent / Go 后端实习。",
       nowTitle: "Now · 现在在做的事",
-      nowUpdated: "最后更新 2026-11",
+      nowUpdated: "最后更新 2026-12",
       now1: "<b>持续给 uber/kraken 和其他 Go 开源项目贡献代码</b>，有新问题先在本地复现再说。",
       now2: "<b>在学云原生与平台工程</b>，方向是 Go 后端 + 云原生。",
       now3: "正在开发 <b>OrangeAgent</b>：纯 Rust、单二进制的编程 Agent 与 Harness。",
@@ -866,10 +866,10 @@
       oa3Sub: "read · write · edit · bash",
       oa4Name: "沙箱",
       oa4Sub: "Landlock · Seatbelt",
-      oaHook: "一个只用单个 Rust 二进制跑起来的编程 Agent——不用装任何运行时。",
-      oaDesc: "把之前的 Agent Harness 用 Rust 从零重写，模块化 Cargo 工作区：多供应商流式层（OpenAI 兼容、Anthropic、Gemini）、事件驱动的 ReAct 核心、原生 OS 沙箱（Linux Landlock/Seccomp、macOS Seatbelt）、可崩溃恢复的只追加 JSONL 会话。开发中——先落地的是供应商层：流式聊天适配器 + 用于确定性测试的 VCR 录制回放。",
+      oaHook: "一个只用单个 Rust 二进制跑起来的编程 Agent——不用装任何依赖。",
+      oaDesc: "缓存优先、内核级沙箱的 Coding Agent Harness：纯 Rust 模型中立架构，12.74 MB 单二进制、冷启动 8.64ms，支持 CLI、UDS/SSE 守护进程多端附着与 IDE ACP 协议。只追加静态前缀让 Prompt Cache 命中率稳定在 88.4%–88.5%；Landlock + Seccomp 原生沙箱 130/130 零逃逸。SWE-bench Verified 50 题官方 Docker 验收，15 轮预算下 Pass@1 由 34% 提至 48%。",
       feedHook: "一条短视频从投稿到被刷到，中间发生了什么。",
-      feedDesc: "短视频 Feed 流后端，覆盖<b>发布 → 分发 → 消费 → 互动 → 通知</b>全链路。代码按<b>垂直切片</b>组织，每个环节一个独立模块；运行时拆成单体 API + 独立 Worker，通知这类耗时活走异步队列，不堵请求路径。",
+      feedDesc: "短视频 Feed 流后端，覆盖<b>发布 → 分发 → 消费 → 互动 → 通知</b>全链路。代码按<b>垂直切片</b>组织，每个环节一个独立模块；运行时拆成单体 API + 独立 Worker，通知这类耗时活走异步队列，不堵请求路径。8 核机器 10 万视频表压测（2026-12）：64 并发下游客全局流 3,464 QPS（P99 37.9ms），热榜加进程内缓存后吞吐 +67% 达 3,632 QPS；深分页到约第 9,950 页 P50 仍稳定在 17.5–17.9ms。",
       taskHook: "任务写进 MySQL 就不怕丢，Worker 挂了也能接着跑。",
       taskDesc: "可嵌入 Go 服务的 <b>MySQL 事务型持久化任务队列</b>：业务数据和任务行写在同一个事务里，提交了就不会丢。领取走租约 + <b>fencing token</b>，旧 Worker 的迟到写回会被拒绝；失败退避重试，耗尽进死信。<b>v0.1.0 已发布</b>，带 CI 与真库集成测试；实测（开发机，2026-10）10,000 笔同事务入队完整率 100%，Worker 停止续租后约 2–3.7 秒任务被接手。",
       tagTaskQueue: "任务队列",
