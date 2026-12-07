@@ -652,6 +652,19 @@
           <a href="https://github.com/gofr-dev/gofr/pull/4662" target="_blank" rel="noopener" data-i18n="prLink6">PR #4662 (closes #4635) ↗</a>
         </div>
       </article>
+      <article class="case">
+        <div class="case-proj">MODELCONTEXTPROTOCOL / GO-SDK · 5.4k★</div>
+        <h3 data-i18n="c7t">A late subscriptions/listen could hang ServerSession.Close forever</h3>
+        <div class="case-body">
+          <p data-i18n="c7p"><span class="k">Problem</span>In the official MCP Go SDK, ServerSession.Close snapshots and clears listenIDs under ss.mu and cancels those listens — but a subscriptions/listen arriving after the snapshot registers itself in listenIDs and is never cancelled. Its handler parks on ctx.Done while conn.Close waits for in-flight requests to drain, so Close hangs.</p>
+          <p data-i18n="c7q"><span class="k">Root Cause</span>Registration and the Close snapshot were not mutually exclusive: nothing stopped a listen from registering in the window between the snapshot and the drain, and once registered there, no one was left to cancel it.</p>
+          <p data-i18n="c7r"><span class="k">Fix</span>Close sets a closing flag in the same critical section that snapshots listenIDs, and handle checks it under the same mutex before registering — a late listen now fails early with ErrConnClosing instead of parking forever, while other request types keep Close's graceful-shutdown contract. The regression test blocks the notification handler to queue the listen deterministically, then asserts Close returns promptly; it fails on the old code and passes with the fix under -race. Assigned, reviewed and merged the same day, Dec 7, 2026.</p>
+        </div>
+        <div class="case-foot">
+          <span class="merged" data-i18n="merged7">Merged · Dec 7, 2026</span>
+          <a href="https://github.com/modelcontextprotocol/go-sdk/pull/1572" target="_blank" rel="noopener" data-i18n="prLink7">PR #1572 (closes #1568) ↗</a>
+        </div>
+      </article>
     </section>
 
     <!-- 动态 -->
@@ -669,6 +682,7 @@
       </div>
 
       <ul class="news">
+        <li><span class="date">2026-12-07</span><span class="txt" data-i18n="news11"><b>PR merged into modelcontextprotocol/go-sdk</b>: fixed a race where a late subscriptions/listen could hang ServerSession.Close forever.</span></li>
         <li><span class="date">2026-12-03</span><span class="txt" data-i18n="news10"><b>PR merged into nats-io/nats.go</b>: fixed headered requests failing before the first connect (a v1.56.0 regression), verified by the reporter.</span></li>
         <li><span class="date">2026-12-03</span><span class="txt" data-i18n="news9"><b>PR merged into gofr-dev/gofr</b>: fixed the WebSocket upgrade middleware hijacking any GET route and leaking file descriptors.</span></li>
         <li><span class="date">2026-12-02</span><span class="txt" data-i18n="news8"><b>PR merged into nats-io/nats.go</b>: fixed a deadlock where Object Store reads held a lock across a blocking network read, blocking Close().</span></li>
@@ -811,6 +825,12 @@
       c6r: "<span class=\"k\">Fix</span>The first version marked routes by changing Router.Add's signature; the reviewer flagged it as a breaking change, so the marking moved into server setup (routemark.MarkWebSocket, keyed on the mux route name — the same mechanism already used for the catch-all and built-in routes), and the middleware now upgrades only marked routes. The hub key also became a server-generated UUID, so a client-supplied key can no longer overwrite a service connection. The regression test fails reliably on the old code and passes with the fix, under both the default router and GOFR_ROUTER=trie; both required reviews passed, and the PR was merged on Dec 3, 2026.",
       merged6: "Merged · Dec 3, 2026",
       prLink6: "PR #4662 (closes #4635) ↗",
+      c7t: "A late subscriptions/listen could hang ServerSession.Close forever",
+      c7p: "<span class=\"k\">Problem</span>In the official MCP Go SDK, ServerSession.Close snapshots and clears listenIDs under ss.mu and cancels those listens — but a subscriptions/listen arriving after the snapshot registers itself in listenIDs and is never cancelled. Its handler parks on ctx.Done while conn.Close waits for in-flight requests to drain, so Close hangs.",
+      c7q: "<span class=\"k\">Root Cause</span>Registration and the Close snapshot were not mutually exclusive: nothing stopped a listen from registering in the window between the snapshot and the drain, and once registered there, no one was left to cancel it.",
+      c7r: "<span class=\"k\">Fix</span>Close sets a closing flag in the same critical section that snapshots listenIDs, and handle checks it under the same mutex before registering — a late listen now fails early with ErrConnClosing instead of parking forever, while other request types keep Close's graceful-shutdown contract. The regression test blocks the notification handler to queue the listen deterministically, then asserts Close returns promptly; it fails on the old code and passes with the fix under -race. Assigned, reviewed and merged the same day, Dec 7, 2026.",
+      merged7: "Merged · Dec 7, 2026",
+      prLink7: "PR #1572 (closes #1568) ↗",
       legendLess: "Less",
       legendMore: "More",
       statTotalLabel: "Contributions (last 6 months)",
@@ -825,6 +845,7 @@
       news8: "<b>PR merged into nats-io/nats.go</b>: fixed a deadlock where Object Store reads held a lock across a blocking network read, blocking Close().",
       news9: "<b>PR merged into gofr-dev/gofr</b>: fixed the WebSocket upgrade middleware hijacking any GET route and leaking file descriptors.",
       news10: "<b>PR merged into nats-io/nats.go</b>: fixed headered requests failing before the first connect (a v1.56.0 regression), verified by the reporter.",
+      news11: "<b>PR merged into modelcontextprotocol/go-sdk</b>: fixed a race where a late subscriptions/listen could hang ServerSession.Close forever.",
       eventsTitle: "Recent GitHub Activity",
       view1Title: "Reproduce first, then fix.",
       view1Body: "Before opening a PR, reproduce the issue locally, exactly as it happens. If it can't be reproduced, don't rush to a conclusion.",
@@ -920,6 +941,12 @@
       c6r: "<span class=\"k\">修法</span>第一版改的是 Router.Add 的签名，reviewer 指出那是 breaking change，打标才挪到了服务器启动时（routemark.MarkWebSocket，按 mux 路由名，和 catch-all、内置路由用的同一套机制），中间件只升级打过标的路由；hub 的键也改成服务端生成的 UUID，客户端传的 key 再也盖不掉服务端的连接。回归测试在旧代码上稳定失败、在修复后通过，默认路由与 GOFR_ROUTER=trie 下都跑过；两个必需 review 通过后，PR 于 2026 年 12 月 3 日合入。",
       merged6: "已合并 · 2026-12-03",
       prLink6: "PR #4662（关闭 #4635）↗",
+      c7t: "迟到的 subscriptions/listen 能把 ServerSession.Close 永远挂住",
+      c7p: "<span class=\"k\">问题</span>在 MCP 官方 Go SDK 里，ServerSession.Close 在 ss.mu 下快照并清空 listenIDs、取消这些 listen——但快照之后到达的 subscriptions/listen 会把自己注册进 listenIDs，且永远不被取消。它的 handler 挂在 ctx.Done 上，conn.Close 又在等在途请求排空，Close 就挂死了。",
+      c7q: "<span class=\"k\">定位</span>注册与 Close 快照没有互斥：快照到排空之间的窗口里，没有任何东西拦着 listen 注册进来；一旦注册进去，就再没有人来取消它。",
+      c7r: "<span class=\"k\">修法</span>Close 在快照 listenIDs 的同一临界区设 closing 标志，handle 注册前在同一把锁下检查——迟到 listen 直接以 ErrConnClosing 失败，不再永远挂起；其他请求类型保持 Close 优雅停机的语义。回归测试用阻塞的通知 handler 让 listen 确定性排队，再断言 Close 及时返回，旧代码上稳定失败、修复后 -race 通过。指派、review、合并都在同一天，2026 年 12 月 7 日。",
+      merged7: "已合并 · 2026-12-07",
+      prLink7: "PR #1572（关闭 #1568）↗",
       legendLess: "少",
       legendMore: "多",
       statTotalLabel: "近半年总贡献",
@@ -934,6 +961,7 @@
       news8: "<b>PR 合并入 nats-io/nats.go</b>：修掉 Object Store 读取时持锁阻塞、导致 Close() 死锁的问题。",
       news9: "<b>PR 合并入 gofr-dev/gofr</b>：修掉 WebSocket 升级中间件劫持任意 GET 路由、耗尽文件描述符的问题。",
       news10: "<b>PR 合并入 nats-io/nats.go</b>：修掉首连前带 header 的请求失败的问题（v1.56.0 回归），报告人已验证通过。",
+      news11: "<b>PR 合并入 modelcontextprotocol/go-sdk</b>：修掉迟到 subscriptions/listen 让 ServerSession.Close 永远挂死的竞态。",
       eventsTitle: "GITHUB 最近动态",
       view1Title: "先复现，再修复。",
       view1Body: "提 PR 之前，先在本地把问题原样跑出来。复现不了的问题，不急着下结论。",
