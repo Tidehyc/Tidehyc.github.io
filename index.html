@@ -260,6 +260,15 @@
   .project .repo-link{
     display:inline-block;margin-top:14px;font-size:14.5px;
   }
+  .project .tutorial-btn{
+    display:inline-flex;align-items:center;gap:6px;
+    margin-left:16px;margin-top:14px;padding:7px 18px;
+    border-radius:999px;background:var(--orange);color:#FFF7ED;
+    font-size:14.5px;font-weight:600;vertical-align:baseline;
+  }
+  .project .tutorial-btn:hover{
+    background:var(--orange-hi);color:#FFF7ED;text-decoration:none;
+  }
 
   /* 流水线 / 生命周期图 */
   .diagram{padding:26px 22px;overflow-x:auto}
@@ -514,10 +523,10 @@
         </div>
         <h3><a href="https://github.com/Tidehyc/orangeagent" target="_blank" rel="noopener">orangeagent</a></h3>
         <div class="hook" data-i18n="oaHook">A coding agent that ships as one Rust binary — no runtime to install.</div>
-        <p class="desc" data-i18n="oaDesc">A cache-first coding agent harness with kernel-level sandboxing, written in pure Rust as a model-neutral architecture: one 12.74 MB binary, 8.64 ms cold start (P50), CLI plus UDS/SSE daemon attach and IDE ACP support. Append-only static-prefix context keeps prompt-cache hit rate at 88.4–88.5%; native Landlock + Seccomp sandboxing passed 130/130 escape tests. On SWE-bench Verified (50 tasks, official Docker harness), Pass@1 went from 34% to 46% (23/50) within a 15-round budget.</p>
+        <p class="desc" data-i18n="oaDesc">A cache-first coding agent harness with kernel-level sandboxing, written in pure Rust as a model-neutral architecture: one 12.74 MB binary, 8.64 ms cold start (P50), CLI plus UDS/SSE daemon attach and IDE ACP support. Append-only static-prefix context keeps prompt-cache hit rate at 88.4–88.5%; native Landlock + Seccomp sandboxing passed 130/130 escape tests. On SWE-bench Verified (50 tasks, official Docker harness), Pass@1 went from 34% to 46% (23/50) within a 15-round budget. An <a href="https://tidehyc.github.io/learn-orangeagent/" target="_blank" rel="noopener">interactive 13-lesson tutorial</a> walks through its milestones against codex-rs.</p>
         <div class="tags"><span>Rust</span></div>
         <a class="repo-link" href="https://github.com/Tidehyc/orangeagent" target="_blank" rel="noopener" data-i18n="repoLink">GitHub repo ↗</a>
-        <a class="repo-link" style="margin-left:16px" href="https://tidehyc.github.io/learn-orangeagent/" target="_blank" rel="noopener" data-i18n="tutorialLink">Interactive tutorial ↗</a>
+        <a class="tutorial-btn" href="https://tidehyc.github.io/learn-orangeagent/" target="_blank" rel="noopener" data-i18n="tutorialLink">Interactive Tutorial ↗</a>
       </article>
 
       <article class="project">
@@ -773,14 +782,14 @@
       oa4Name: "Sandbox",
       oa4Sub: "Landlock · Seatbelt",
       oaHook: "A coding agent that ships as one Rust binary — no runtime to install.",
-      oaDesc: "A cache-first coding agent harness with kernel-level sandboxing, written in pure Rust as a model-neutral architecture: one 12.74 MB binary, 8.64 ms cold start (P50), CLI plus UDS/SSE daemon attach and IDE ACP support. Append-only static-prefix context keeps prompt-cache hit rate at 88.4–88.5%; native Landlock + Seccomp sandboxing passed 130/130 escape tests. On SWE-bench Verified (50 tasks, official Docker harness), Pass@1 went from 34% to 46% (23/50) within a 15-round budget.",
+      oaDesc: "A cache-first coding agent harness with kernel-level sandboxing, written in pure Rust as a model-neutral architecture: one 12.74 MB binary, 8.64 ms cold start (P50), CLI plus UDS/SSE daemon attach and IDE ACP support. Append-only static-prefix context keeps prompt-cache hit rate at 88.4–88.5%; native Landlock + Seccomp sandboxing passed 130/130 escape tests. On SWE-bench Verified (50 tasks, official Docker harness), Pass@1 went from 34% to 46% (23/50) within a 15-round budget. An <a href=\"https://tidehyc.github.io/learn-orangeagent/\" target=\"_blank\" rel=\"noopener\">interactive 13-lesson tutorial</a> walks through its milestones against codex-rs.",
       feedHook: "What happens between a short video being posted and it showing up in your feed.",
       feedDesc: "A short-video feed backend spanning publishing → distribution → consumption → interaction → notification. Structured around <b>vertical slices</b>, each stage its own module; split at runtime into a monolithic API and standalone workers, with time-consuming work like notifications routed through asynchronous queues so the request path stays unblocked. Load-tested on an 8-core machine with 100k videos (Dec 2026): guest global feed 3,464 QPS at 64 concurrency (P99 37.9 ms), hot chart 3,632 QPS after an in-process cache added +67% throughput; deep pagination stays at P50 17.5–17.9 ms around page 9,950.",
       taskHook: "Tasks written to MySQL don't get lost — if a worker dies, another one picks them up.",
       taskDesc: "An embeddable MySQL transactional task queue for Go services: business data and task rows are written in the same transaction, so once it commits, nothing is lost. Claiming runs on leases plus <b>fencing tokens</b>, so late writes from an old worker get rejected; failures retry with exponential backoff and land in a dead-letter queue once exhausted. Released as <b>v0.1.0</b>, with CI and real-database integration tests. Measured on a dev machine (Oct 2026): 10,000 same-transaction enqueues at 100% integrity, and tasks picked up about 2–3.7 seconds after a worker stopped renewing its lease.",
       tagTaskQueue: "Task Queue",
       repoLink: "GitHub repo ↗",
-      tutorialLink: "Interactive tutorial ↗",
+      tutorialLink: "Interactive Tutorial ↗",
       fn1Name: "Publish", fn1Sub: "posting a video",
       fn2Name: "Distribution", fn2Sub: "push–pull hybrid",
       fn3Name: "Consumption", fn3Sub: "paginated feed",
@@ -890,7 +899,7 @@
       oa4Name: "沙箱",
       oa4Sub: "Landlock · Seatbelt",
       oaHook: "一个只用单个 Rust 二进制跑起来的编程 Agent——不用装任何依赖。",
-      oaDesc: "缓存优先、内核级沙箱的 Coding Agent Harness：纯 Rust 模型中立架构，12.74 MB 单二进制、冷启动 P50 8.64ms，支持 CLI、UDS/SSE 守护进程多端附着与 IDE ACP 协议。只追加静态前缀让 Prompt Cache 命中率稳定在 88.4%–88.5%；Landlock + Seccomp 原生沙箱 130/130 零逃逸。SWE-bench Verified 50 题官方 Docker 验收，15 轮预算下 Pass@1 由 34% 提至 46%（23/50）。",
+      oaDesc: "缓存优先、内核级沙箱的 Coding Agent Harness：纯 Rust 模型中立架构，12.74 MB 单二进制、冷启动 P50 8.64ms，支持 CLI、UDS/SSE 守护进程多端附着与 IDE ACP 协议。只追加静态前缀让 Prompt Cache 命中率稳定在 88.4%–88.5%；Landlock + Seccomp 原生沙箱 130/130 零逃逸。SWE-bench Verified 50 题官方 Docker 验收，15 轮预算下 Pass@1 由 34% 提至 46%（23/50）。另有 <a href=\"https://tidehyc.github.io/learn-orangeagent/\" target=\"_blank\" rel=\"noopener\">13 节交互式教程</a>，逐个拆解里程碑并对照 codex-rs。",
       feedHook: "一条短视频从投稿到被刷到，中间发生了什么。",
       feedDesc: "短视频 Feed 流后端，覆盖<b>发布 → 分发 → 消费 → 互动 → 通知</b>全链路。代码按<b>垂直切片</b>组织，每个环节一个独立模块；运行时拆成单体 API + 独立 Worker，通知这类耗时活走异步队列，不堵请求路径。8 核机器 10 万视频表压测（2026-12）：64 并发下游客全局流 3,464 QPS（P99 37.9ms），热榜加进程内缓存后吞吐 +67% 达 3,632 QPS；深分页到约第 9,950 页 P50 仍稳定在 17.5–17.9ms。",
       taskHook: "任务写进 MySQL 就不怕丢，Worker 挂了也能接着跑。",
