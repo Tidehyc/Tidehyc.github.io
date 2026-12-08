@@ -517,6 +517,7 @@
         <p class="desc" data-i18n="oaDesc">A cache-first coding agent harness with kernel-level sandboxing, written in pure Rust as a model-neutral architecture: one 12.74 MB binary, 8.64 ms cold start, CLI plus UDS/SSE daemon attach and IDE ACP support. Append-only static-prefix context keeps prompt-cache hit rate at 88.4–88.5%; native Landlock + Seccomp sandboxing passed 130/130 escape tests. On SWE-bench Verified (50 tasks, official Docker harness), Pass@1 went from 34% to 48% within a 15-round budget.</p>
         <div class="tags"><span>Rust</span></div>
         <a class="repo-link" href="https://github.com/Tidehyc/orangeagent" target="_blank" rel="noopener" data-i18n="repoLink">GitHub repo ↗</a>
+        <a class="repo-link" style="margin-left:16px" href="https://tidehyc.github.io/learn-orangeagent/" target="_blank" rel="noopener" data-i18n="tutorialLink">Interactive tutorial ↗</a>
       </article>
 
       <article class="project">
@@ -779,6 +780,7 @@
       taskDesc: "An embeddable MySQL transactional task queue for Go services: business data and task rows are written in the same transaction, so once it commits, nothing is lost. Claiming runs on leases plus <b>fencing tokens</b>, so late writes from an old worker get rejected; failures retry with exponential backoff and land in a dead-letter queue once exhausted. Released as <b>v0.1.0</b>, with CI and real-database integration tests. Measured on a dev machine (Oct 2026): 10,000 same-transaction enqueues at 100% integrity, and tasks picked up about 2–3.7 seconds after a worker stopped renewing its lease.",
       tagTaskQueue: "Task Queue",
       repoLink: "GitHub repo ↗",
+      tutorialLink: "Interactive tutorial ↗",
       fn1Name: "Publish", fn1Sub: "posting a video",
       fn2Name: "Distribution", fn2Sub: "push–pull hybrid",
       fn3Name: "Consumption", fn3Sub: "paginated feed",
@@ -895,6 +897,7 @@
       taskDesc: "可嵌入 Go 服务的 <b>MySQL 事务型持久化任务队列</b>：业务数据和任务行写在同一个事务里，提交了就不会丢。领取走租约 + <b>fencing token</b>，旧 Worker 的迟到写回会被拒绝；失败退避重试，耗尽进死信。<b>v0.1.0 已发布</b>，带 CI 与真库集成测试；实测（开发机，2026-10）10,000 笔同事务入队完整率 100%，Worker 停止续租后约 2–3.7 秒任务被接手。",
       tagTaskQueue: "任务队列",
       repoLink: "GitHub 仓库 ↗",
+      tutorialLink: "交互式教程 ↗",
       fn1Name: "发布", fn1Sub: "视频投稿",
       fn2Name: "分发", fn2Sub: "推拉结合",
       fn3Name: "消费", fn3Sub: "Feed 流分页",
