@@ -692,6 +692,7 @@
       </div>
 
       <ul class="news">
+        <li><span class="date">2026-12-10</span><span class="txt" data-i18n="news12"><b>Fix merged into dolthub/dolt</b>: DELETE FROM db.tbl without a WHERE clause no longer fails with "database not found" when no database is selected.</span></li>
         <li><span class="date">2026-12-07</span><span class="txt" data-i18n="news11"><b>PR merged into modelcontextprotocol/go-sdk</b>: fixed a race where a late subscriptions/listen could hang ServerSession.Close forever.</span></li>
         <li><span class="date">2026-12-03</span><span class="txt" data-i18n="news10"><b>PR merged into nats-io/nats.go</b>: fixed headered requests failing before the first connect (a v1.56.0 regression), verified by the reporter.</span></li>
         <li><span class="date">2026-12-03</span><span class="txt" data-i18n="news9"><b>PR merged into gofr-dev/gofr</b>: fixed the WebSocket upgrade middleware hijacking any GET route and leaking file descriptors.</span></li>
@@ -857,6 +858,7 @@
       news9: "<b>PR merged into gofr-dev/gofr</b>: fixed the WebSocket upgrade middleware hijacking any GET route and leaking file descriptors.",
       news10: "<b>PR merged into nats-io/nats.go</b>: fixed headered requests failing before the first connect (a v1.56.0 regression), verified by the reporter.",
       news11: "<b>PR merged into modelcontextprotocol/go-sdk</b>: fixed a race where a late subscriptions/listen could hang ServerSession.Close forever.",
+      news12: "<b>Fix merged into dolthub/dolt</b>: DELETE FROM db.tbl without a WHERE clause no longer fails with \"database not found\" when no database is selected.",
       eventsTitle: "Recent GitHub Activity",
       view1Title: "Reproduce first, then fix.",
       view1Body: "Before opening a PR, reproduce the issue locally, exactly as it happens. If it can't be reproduced, don't rush to a conclusion.",
@@ -974,6 +976,7 @@
       news9: "<b>PR 合并入 gofr-dev/gofr</b>：修掉 WebSocket 升级中间件劫持任意 GET 路由、耗尽文件描述符的问题。",
       news10: "<b>PR 合并入 nats-io/nats.go</b>：修掉首连前带 header 的请求失败的问题（v1.56.0 回归），报告人已验证通过。",
       news11: "<b>PR 合并入 modelcontextprotocol/go-sdk</b>：修掉迟到 subscriptions/listen 让 ServerSession.Close 永远挂死的竞态。",
+      news12: "<b>修复合并入 dolthub/dolt</b>：未选数据库时 DELETE FROM db.tbl 无 WHERE 不再误报 database not found。",
       eventsTitle: "GITHUB 最近动态",
       view1Title: "先复现，再修复。",
       view1Body: "提 PR 之前，先在本地把问题原样跑出来。复现不了的问题，不急着下结论。",
