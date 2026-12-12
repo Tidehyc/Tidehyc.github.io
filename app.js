@@ -14,7 +14,6 @@
       navProjects: "Projects",
       navCases: "Case Studies",
       navActivity: "Activity",
-      navViews: "Principles",
       navContact: "Contact",
       copyLabel: "Copy",
       copiedLabel: "Copied ✓",
@@ -30,7 +29,6 @@
       secProjects: "Featured Projects",
       secCases: "Case Studies — Upstream Fixes",
       secActivity: "News & Activity",
-      secViews: "Principles",
       secContact: "Contact",
       expandAll: "Expand all (7)",
       collapseAll: "Collapse all",
@@ -152,14 +150,6 @@
       news5: "<b>Merged into uber/kraken</b> (<a href=\"https://github.com/uber/kraken/pull/729\" target=\"_blank\" rel=\"noopener\">#729</a>): revived four TLS client tests skipped since 2019.",
       eventsTitle: "Recent GitHub Activity",
 
-      /* Principles */
-      view1Title: "Reproduce first, then fix.",
-      view1Body: "Before opening any PR, reproduce the failure locally with exact steps. Without a reproduction, don't guess.",
-      view2Title: "Keep it verifiable.",
-      view2Body: "Every benchmark, metric, and PR claim cites its measurement setup so anyone can re-run and verify it.",
-      view3Title: "Fix once, test forever.",
-      view3Body: "Every upstream fix ships with a deterministic regression test so the bug never gets a second chance.",
-
       /* Contact */
       contactLead: "Open to conversations about AI agents, Go / Rust systems, open source, and internship opportunities.",
       copyEmailBtn: "Copy email",
@@ -177,7 +167,6 @@
       navProjects: "项目",
       navCases: "案例",
       navActivity: "动态",
-      navViews: "原则",
       navContact: "联系",
       copyLabel: "复制",
       copiedLabel: "已复制 ✓",
@@ -193,7 +182,6 @@
       secProjects: "代表项目 · Projects",
       secCases: "开源案例 · Upstream Fixes",
       secActivity: "动态 · Activity",
-      secViews: "工程原则 · Principles",
       secContact: "联系 · Contact",
       expandAll: "展开全部 (7)",
       collapseAll: "收起全部",
@@ -314,14 +302,6 @@
       news4: "<b>PR 合入 go-task/task</b>（<a href=\"https://github.com/go-task/task/pull/3081\" target=\"_blank\" rel=\"noopener\">#3081</a>）：离线模式跳过未缓存的可选远程 include。",
       news5: "<b>PR 合入 uber/kraken</b>（<a href=\"https://github.com/uber/kraken/pull/729\" target=\"_blank\" rel=\"noopener\">#729</a>）：修复并重新启用 4 个被跳过六年的 TLS 测试。",
       eventsTitle: "GitHub 最近动态",
-
-      /* Principles */
-      view1Title: "先复现，再修复。",
-      view1Body: "提 PR 之前先在本地稳定跑出原样故障。复现不了的问题，不靠猜测下结论。",
-      view2Title: "每一条都可核验。",
-      view2Body: "压测数字、性能对比与 PR 描述都附带口径与出处，经得起任何人复查。",
-      view3Title: "改一处，测一处。",
-      view3Body: "每个上游修复都配确定性回归测试，让同类问题没有第二次出现的机会。",
 
       /* Contact */
       contactLead: "欢迎交流 AI Agent、Go / Rust 系统工程、开源协作或实习机会：",
@@ -588,7 +568,7 @@
         }
       });
     }, { rootMargin: "-28% 0px -62% 0px" });
-    ["projects", "cases", "activity", "views", "contact"].forEach(function (id) {
+    ["projects", "cases", "activity", "contact"].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) io.observe(el);
     });
