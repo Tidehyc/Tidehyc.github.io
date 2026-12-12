@@ -39,31 +39,30 @@
       /* Projects */
       oaHook: "A cache-first, single-binary Rust coding agent harness with kernel-level sandboxing.",
       oa1Name: "Prompt", oa1Sub: "plain-language task",
-      oa2Name: "Agent Loop", oa2Sub: "ReAct · steerable mid-turn",
-      oa3Name: "Tools", oa3Sub: "read · write · edit · bash",
-      oa4Name: "Sandbox", oa4Sub: "Landlock · Seccomp · Seatbelt",
-      oaKpi1: "Single binary, zero runtime",
+      oa2Name: "Agent Loop", oa2Sub: "ReAct · steerable",
+      oa3Name: "Tools", oa3Sub: "read · edit · bash",
+      oa4Name: "Sandbox", oa4Sub: "Landlock · Seatbelt",
+      oaKpi1: "Single binary",
       oaKpi2: "Cold start (P50)",
-      oaKpi3: "Prompt-cache hit rate",
-      oaKpi4: "Sandbox escape tests",
-      oaKpi5: "SWE-bench Verified (23/50)",
+      oaKpi3: "Cache hit rate",
+      oaKpi4: "Escape tests",
+      oaKpi5: "SWE-bench (23/50)",
       oaDesc: "Written in pure Rust with a model-neutral architecture supporting CLI, UDS/SSE daemon attach, and IDE ACP protocol. Append-only static-prefix context keeps prompt caching predictable, while native OS sandboxing isolates every tool invocation. Paired with a <a href=\"https://tidehyc.github.io/learn-orangeagent/\" target=\"_blank\" rel=\"noopener\">13-lesson interactive tutorial</a> contrasting its milestones against <code>codex-rs</code>.",
       feedHook: "End-to-end short-video feed backend from publish to fan-out, consumption, and notifications.",
-      fn1Name: "Publish", fn1Sub: "video ingestion",
-      fn2Name: "Distribution", fn2Sub: "push–pull hybrid",
-      fn3Name: "Consumption", fn3Sub: "cursor-paginated feed",
-      fn4Name: "Interaction", fn4Sub: "likes &amp; favorites",
-      fn5Name: "Notify", fn5Sub: "async worker queue",
+      fn1Name: "Publish", fn1Sub: "video ingest",
+      fn2Name: "Fan-out", fn2Sub: "push–pull hybrid",
+      fn3Name: "Feed", fn3Sub: "cursor pagination",
+      fn4Name: "Engage", fn4Sub: "likes &amp; saves",
+      fn5Name: "Notify", fn5Sub: "async queue",
       feedKpi1: "Global feed (64c, P99 37.9ms)",
       feedKpi2: "Hot chart (+67% w/ local cache)",
       feedKpi3: "Deep page P50 (~page 9,950)",
       feedDesc: "Organized by <b>vertical slices</b> so each stage owns its domain cleanly; split at runtime into a monolithic API and standalone workers so async workloads never block request paths. Benchmarked on an 8-core host over 100k videos (Dec 2026).",
       taskHook: "Transactional MySQL task queue for Go — no lost jobs on commit, safe handoff on worker crash.",
-      tn1Name: "Enqueue", tn1Sub: "same TX as business row",
-      tn2Name: "Claim", tn2Sub: "lease + fencing token",
+      tn1Name: "Enqueue", tn1Sub: "same TX as data",
+      tn2Name: "Claim", tn2Sub: "lease + fencing",
       tn3Name: "Execute", tn3Sub: "local handler",
-      tn4Name: "Done", tn4Sub: "atomic ack / DLQ",
-      taskNote: "Failures back off exponentially into a dead-letter queue; if a worker dies mid-run, another reclaims the job once its lease expires.",
+      tn4Name: "Done", tn4Sub: "ack / DLQ",
       taskKpi1: "Same-TX enqueue integrity",
       taskKpi2: "Lease takeover after crash",
       taskKpi3: "CI + real MySQL tests",
@@ -132,7 +131,7 @@
       /* Activity & News */
       legendLess: "Less",
       legendMore: "More",
-      statTotalLabel: "Contributions (6 mo)",
+      statTotalLabel: "Contributions (12 mo)",
       statStreakLabel: "Longest streak",
       statMaxLabel: "Peak day",
       newsMore: "Show earlier updates (5)",
@@ -177,7 +176,7 @@
       nowTitle: "Now · 近况",
       nowUpdated: "更新于 2026-12",
       now1: "<b>持续迭代 OrangeAgent</b>（纯 Rust 单二进制 Coding Agent &amp; Harness），同步维护 13 节交互式源码教程 <a href=\"https://tidehyc.github.io/learn-orangeagent/\" target=\"_blank\" rel=\"noopener\">learn-orangeagent</a>。",
-      now2: "<b>活跃贡献 Go / Rust 基础设施开源项目</b>——坚持先本地稳定复现，再交付带确定性回归测试的上游修复。",
+      now2: "<b>活跃贡献 Go / Rust 开源基础设施</b>——先本地稳定复现，再交付带回归测试的修复。",
       now3: "<b>深入云原生与系统工程实践</b>，准备 2027 暑期 AI Agent / 后端开发实习。",
       secProjects: "代表项目 · Projects",
       secCases: "开源案例 · Upstream Fixes",
@@ -191,10 +190,10 @@
 
       /* Projects */
       oaHook: "缓存优先、内核级沙箱的纯 Rust 单二进制 Coding Agent Harness。",
-      oa1Name: "提问", oa1Sub: "自然语言描述任务",
-      oa2Name: "Agent 循环", oa2Sub: "ReAct · 中途可干预",
-      oa3Name: "工具执行", oa3Sub: "read · write · edit · bash",
-      oa4Name: "原生沙箱", oa4Sub: "Landlock · Seccomp · Seatbelt",
+      oa1Name: "提问", oa1Sub: "自然语言任务",
+      oa2Name: "Agent 循环", oa2Sub: "ReAct · 可干预",
+      oa3Name: "工具执行", oa3Sub: "read · edit · bash",
+      oa4Name: "原生沙箱", oa4Sub: "Landlock · Seatbelt",
       oaKpi1: "单二进制 · 零依赖",
       oaKpi2: "冷启动耗时 (P50)",
       oaKpi3: "Cache 命中率",
@@ -212,11 +211,10 @@
       feedKpi3: "万页深分页 P50 (~第 9,950 页)",
       feedDesc: "按<b>垂直切片</b>组织代码，各环节边界清晰；运行时拆分为单体 API + 独立 Worker，耗时通知走异步队列不阻塞主链路。2026-12 于 8 核机器、10 万视频数据表完成压测验证。",
       taskHook: "可嵌入 Go 服务的 MySQL 事务型持久化任务队列——提交不丢、宕机自动接管。",
-      tn1Name: "入队", tn1Sub: "与业务行同事务提交",
-      tn2Name: "租约领取", tn2Sub: "fencing token 防重复写",
-      tn3Name: "执行", tn3Sub: "本地 Handler 消费",
-      tn4Name: "完成", tn4Sub: "原子确认 / 进死信",
-      taskNote: "失败按指数退避重试，超限入死信队列；Worker 宕机失联后，租约过期即由其他节点安全接管。",
+      tn1Name: "入队", tn1Sub: "业务同事务提交",
+      tn2Name: "租约领取", tn2Sub: "fencing token",
+      tn3Name: "执行", tn3Sub: "本地 Handler",
+      tn4Name: "完成", tn4Sub: "原子确认 / 死信",
       taskKpi1: "同事务入队完整率",
       taskKpi2: "宕机后租约接管耗时",
       taskKpi3: "CI + 真库集成测试",
@@ -285,7 +283,7 @@
       /* Activity & News */
       legendLess: "少",
       legendMore: "多",
-      statTotalLabel: "近半年总贡献",
+      statTotalLabel: "近一年总贡献",
       statStreakLabel: "最长连续天数",
       statMaxLabel: "单日最高贡献",
       newsMore: "展开更早动态 (5)",
@@ -432,10 +430,30 @@
 
   function renderEvents() {
     if (!eventsData) return;
+    var merged = [];
+    for (var i = 0; i < eventsData.length; i++) {
+      var ev = eventsData[i];
+      var repo = ev.repo && ev.repo.name;
+      if (!repo) continue;
+      if (ev.type === "PushEvent" && merged.length && merged[merged.length - 1].type === "PushEvent" && merged[merged.length - 1].repo.name === repo) {
+        var prev = merged[merged.length - 1];
+        var addN = (ev.payload.commits || []).length || 1;
+        prev._count = (prev._count || (prev.payload.commits || []).length || 1) + addN;
+        continue;
+      }
+      var copy = Object.assign({}, ev);
+      if (ev.type === "PushEvent") copy._count = (ev.payload.commits || []).length || 1;
+      merged.push(copy);
+    }
     var items = [];
-    for (var i = 0; i < eventsData.length && items.length < 5; i++) {
-      var txt = evText(eventsData[i]);
-      if (txt) items.push("<li>" + relTime(eventsData[i].created_at) + " · " + txt + "</li>");
+    for (var j = 0; j < merged.length && items.length < 5; j++) {
+      var m = merged[j];
+      var txt = m.type === "PushEvent"
+        ? (LANG === "cn"
+            ? "向 <b>" + m.repo.name + "</b> 推送了 " + m._count + " 个提交"
+            : "Pushed " + m._count + (m._count === 1 ? " commit" : " commits") + " to <b>" + m.repo.name + "</b>")
+        : evText(m);
+      if (txt) items.push("<li>" + relTime(m.created_at) + " · " + txt + "</li>");
     }
     if (!items.length) return;
     document.getElementById("events-list").innerHTML = items.join("");
@@ -585,7 +603,7 @@
       var all = (data && data.contributions) || [];
       if (!all.length) return;
       all.sort(function (a, b) { return a.date < b.date ? -1 : 1; });
-      var win = all.slice(-182);
+      var win = all.slice(-364);
       if (!win.length) return;
       var total = 0, maxDay = 0, streak = 0, run = 0, byDate = {};
       win.forEach(function (d) {
@@ -597,7 +615,7 @@
       });
       var last = new Date(win[win.length - 1].date + "T00:00:00");
       var end = new Date(last); end.setDate(end.getDate() + (6 - end.getDay()));
-      var start = new Date(end); start.setDate(start.getDate() - (26 * 7 - 1));
+      var start = new Date(end); start.setDate(start.getDate() - (52 * 7 - 1));
       contribData = { byDate: byDate, total: total, maxDay: maxDay, streak: streak, start: start, end: end };
       renderContrib();
     })

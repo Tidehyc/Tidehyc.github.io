@@ -97,17 +97,23 @@ code {
 .mobile-brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 18px;
+  font-size: 17px;
   color: var(--text);
+  text-decoration: none;
 }
-.mobile-brand img {
-  width: 28px;
-  height: 28px;
+.mobile-brand:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+.mobile-brand .brand-dot {
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  border: 1.5px solid var(--orange);
+  background: var(--orange);
+  display: inline-block;
 }
 .mobile-controls {
   display: flex;
@@ -375,7 +381,7 @@ section {
   border-left: 3px solid var(--orange);
   border-radius: 12px;
   padding: 20px 24px;
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-sm);
 }
 .now-card .now-head {
   display: flex;
@@ -483,7 +489,13 @@ section {
   overflow: hidden;
   margin-top: 18px;
 }
-.diagram { padding: 18px 16px; overflow-x: auto; }
+.diagram {
+  padding: 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.diagram::-webkit-scrollbar { display: none; }
 .flow {
   display: flex;
   align-items: stretch;
@@ -499,19 +511,13 @@ section {
   text-align: center;
 }
 .flow-node .fn-name { font-weight: 700; font-size: 13.5px; color: var(--text); }
-.flow-node .fn-sub { color: var(--faint); font-size: 11.5px; margin-top: 2px; line-height: 1.4; }
+.flow-node .fn-sub { color: var(--faint); font-size: 11px; margin-top: 2px; line-height: 1.4; }
 .flow-arrow {
   align-self: center;
   color: var(--orange);
-  font-size: 15px;
-  padding: 0 6px;
+  font-size: 14px;
+  padding: 0 5px;
   flex: 0 0 auto;
-}
-.diagram-note {
-  color: var(--faint);
-  font-size: 12.5px;
-  padding: 0 16px 14px;
-  margin-top: -4px;
 }
 
 /* Project KPI Strip */
@@ -759,20 +765,26 @@ section {
   margin-bottom: 24px;
   box-shadow: var(--shadow-sm);
 }
-.grid-scroll { overflow-x: auto; padding-bottom: 6px; }
+.grid-scroll {
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.grid-scroll::-webkit-scrollbar { display: none; }
 .contrib-grid {
   display: grid;
-  grid-template-rows: repeat(7, 11px);
+  grid-template-rows: repeat(7, 10.5px);
   grid-auto-flow: column;
-  grid-auto-columns: 11px;
-  gap: 3px;
+  grid-auto-columns: 10.5px;
+  gap: 2.8px;
   width: max-content;
 }
 .contrib-grid i {
   display: block;
-  width: 11px;
-  height: 11px;
-  border-radius: 2.5px;
+  width: 10.5px;
+  height: 10.5px;
+  border-radius: 2px;
   background: var(--cell-0);
 }
 .contrib-grid i.l1 { background: var(--cell-1); }
@@ -830,12 +842,13 @@ section {
 .news li[hidden] { display: none; }
 .news li:last-child { border-bottom: none; }
 .news .date {
-  flex: 0 0 96px;
+  flex: 0 0 98px;
   color: var(--faint);
   font-size: 12.5px;
   font-family: var(--font-mono);
   position: relative;
   padding-left: 14px;
+  white-space: nowrap;
 }
 .news .date::before {
   content: "";
@@ -941,18 +954,26 @@ footer {
   .sidebar h1 { font-size: 38px; margin-top: 16px; }
   .sidebar nav {
     display: flex;
-    overflow-x: auto;
-    gap: 16px;
-    margin-top: 20px;
-    padding-bottom: 4px;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin-top: 18px;
   }
-  .sidebar nav a { white-space: nowrap; letter-spacing: 0.1em; padding: 4px 0; }
+  .sidebar nav a { white-space: nowrap; font-size: 12.5px; letter-spacing: 0.08em; padding: 4px 0; }
   .sidebar nav a::before { display: none; }
   .sidebar .side-foot { display: none; }
   main { padding: 32px 0 24px; max-width: 100%; }
   section { margin-bottom: 52px; }
-  .summary-strip { grid-template-columns: 1fr; }
+  .summary-strip { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .summary-cell { padding: 12px 10px; }
+  .summary-cell .s-num { font-size: 19px; }
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .kpi:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .case-row { grid-template-columns: 1fr; gap: 4px; }
   .case-date { margin-left: 0; }
-  .news .date { flex-basis: 86px; }
+}
+
+@media (max-width: 520px) {
+  .summary-strip { grid-template-columns: 1fr; }
+  .news li { flex-direction: column; gap: 3px; }
+  .news .date { flex: none; }
 }

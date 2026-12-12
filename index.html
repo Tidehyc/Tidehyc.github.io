@@ -29,7 +29,7 @@
 <!-- Mobile Top Bar -->
 <header class="mobile-bar">
   <a class="mobile-brand" href="#intro">
-    <img src="https://github.com/Tidehyc.png" alt="Tide" width="28" height="28">
+    <span class="brand-dot" aria-hidden="true"></span>
     <span>Tide</span>
   </a>
   <div class="mobile-controls">
@@ -144,11 +144,11 @@
         </div>
 
         <div class="kpi-grid">
-          <div class="kpi"><div class="kpi-val"><em>12.74</em> MB</div><div class="kpi-lbl" data-i18n="oaKpi1">Single binary, zero runtime</div></div>
+          <div class="kpi"><div class="kpi-val"><em>12.74</em> MB</div><div class="kpi-lbl" data-i18n="oaKpi1">Single binary</div></div>
           <div class="kpi"><div class="kpi-val"><em>8.64</em> ms</div><div class="kpi-lbl" data-i18n="oaKpi2">Cold start (P50)</div></div>
-          <div class="kpi"><div class="kpi-val"><em>88.5</em>%</div><div class="kpi-lbl" data-i18n="oaKpi3">Prompt-cache hit rate</div></div>
-          <div class="kpi"><div class="kpi-val"><em>130/130</em></div><div class="kpi-lbl" data-i18n="oaKpi4">Sandbox escape tests</div></div>
-          <div class="kpi"><div class="kpi-val">34% → <em>46%</em></div><div class="kpi-lbl" data-i18n="oaKpi5">SWE-bench Verified (23/50)</div></div>
+          <div class="kpi"><div class="kpi-val"><em>88.5</em>%</div><div class="kpi-lbl" data-i18n="oaKpi3">Cache hit rate</div></div>
+          <div class="kpi"><div class="kpi-val"><em>130/130</em></div><div class="kpi-lbl" data-i18n="oaKpi4">Escape tests</div></div>
+          <div class="kpi"><div class="kpi-val">34% → <em>46%</em></div><div class="kpi-lbl" data-i18n="oaKpi5">SWE-bench (23/50)</div></div>
         </div>
 
         <p class="desc" data-i18n="oaDesc">Written in pure Rust with a model-neutral architecture supporting CLI, UDS/SSE daemon attach, and IDE ACP protocol.</p>
@@ -214,11 +214,10 @@
               <div class="flow-node"><div class="fn-name" data-i18n="tn4Name">Done</div><div class="fn-sub" data-i18n="tn4Sub">atomic ack / DLQ</div></div>
             </div>
           </div>
-          <div class="diagram-note" data-i18n="taskNote">Failures back off exponentially into a dead-letter queue; if a worker dies mid-run, another reclaims the job once its lease expires.</div>
         </div>
 
         <div class="kpi-grid">
-          <div class="kpi"><div class="kpi-val"><em>10,000</em> · 100%</div><div class="kpi-lbl" data-i18n="taskKpi1">Same-TX enqueue integrity</div></div>
+          <div class="kpi"><div class="kpi-val"><em>100%</em> · 10k</div><div class="kpi-lbl" data-i18n="taskKpi1">Same-TX enqueue integrity</div></div>
           <div class="kpi"><div class="kpi-val"><em>2–3.7</em> s</div><div class="kpi-lbl" data-i18n="taskKpi2">Lease takeover after crash</div></div>
           <div class="kpi"><div class="kpi-val"><em>v0.1.0</em></div><div class="kpi-lbl" data-i18n="taskKpi3">CI + real MySQL tests</div></div>
         </div>
@@ -425,7 +424,7 @@
         <div class="grid-scroll"><div class="contrib-grid" id="contrib-grid"></div></div>
         <div class="activity-foot">
           <div class="activity-stats">
-            <div class="stat"><b id="stat-total">–</b><span data-i18n="statTotalLabel">Contributions (6 mo)</span></div>
+            <div class="stat"><b id="stat-total">–</b><span data-i18n="statTotalLabel">Contributions (12 mo)</span></div>
             <div class="stat"><b id="stat-streak">–</b><span data-i18n="statStreakLabel">Longest streak</span></div>
             <div class="stat"><b id="stat-max">–</b><span data-i18n="statMaxLabel">Peak day</span></div>
           </div>
