@@ -179,13 +179,6 @@ code {
   margin-top: 4px;
   white-space: nowrap;
 }
-.sidebar .creed {
-  color: var(--muted);
-  font-size: 14.5px;
-  margin-top: 14px;
-  padding-left: 11px;
-  border-left: 2px solid var(--orange-ring);
-}
 
 /* Controls Row (Lang + Theme) */
 .controls {
