@@ -6,7 +6,7 @@
   var I18N = {
     en: {
       metaTitle: "Tide · AI Agent & Go/Rust Backend · Xiamen University",
-      metaDesc: "Tide's homepage — Xiamen University undergrad building AI agent systems and Go/Rust backends, with 11 merged fixes across 7 upstream open-source projects.",
+      metaDesc: "Tide's homepage — Xiamen University undergrad building AI agent systems and Go/Rust backends, with 12 merged fixes across 7 upstream open-source projects.",
       avatarAlt: "Tide's GitHub avatar",
       role: "AI Agent · Go & Rust Backend",
       affiliation: "Xiamen University · Class of 2028",
@@ -16,7 +16,7 @@
       navContact: "Contact",
       copyLabel: "Copy",
       copiedLabel: "Copied ✓",
-      intro1: "I'm Tide, a Communication Engineering undergrad at Xiamen University (Class of 2028), focused on <strong>AI agent systems</strong> and <strong>Go / Rust backend engineering</strong>. I've merged 11 bug fixes and regression tests across 7 upstream open-source projects—including <code>modelcontextprotocol/go-sdk</code>, <code>dolthub/dolt</code>, <code>redis/go-redis</code>, <code>gofr-dev/gofr</code>, <code>nats-io/nats.go</code>, <code>go-task/task</code>, and <code>uber/kraken</code>. Currently seeking an <strong>AI Agent or Backend Engineering internship</strong>.",
+      intro1: "I'm Tide, a Communication Engineering undergrad at Xiamen University (Class of 2028), focused on <strong>AI agent systems</strong> and <strong>Go / Rust backend engineering</strong>. I've merged 12 bug fixes and regression tests across 7 upstream open-source projects—including <code>modelcontextprotocol/go-sdk</code>, <code>dolthub/dolt</code>, <code>redis/go-redis</code>, <code>gofr-dev/gofr</code>, <code>nats-io/nats.go</code>, <code>go-task/task</code>, and <code>uber/kraken</code>. Currently seeking an <strong>AI Agent or Backend Engineering internship</strong>.",
       sumOssLbl: "Upstream OSS Projects",
       sumPrLbl: "Merged Bug Fixes",
       sumStackLbl: "Systems & Agent Harness",
@@ -158,7 +158,7 @@
 
     cn: {
       metaTitle: "Tide · AI Agent 与 Go/Rust 后端 · 厦门大学",
-      metaDesc: "Tide 的个人主页：厦门大学在读，专注 AI Agent 系统与 Go/Rust 后端工程，已向 7 个开源项目合入 11 个 Bug 修复与回归测试。",
+      metaDesc: "Tide 的个人主页：厦门大学在读，专注 AI Agent 系统与 Go/Rust 后端工程，已向 7 个开源项目合入 12 个 Bug 修复与回归测试。",
       avatarAlt: "Tide 的 GitHub 头像",
       role: "AI Agent · Go & Rust 后端",
       affiliation: "厦门大学 · 2028 届",
@@ -168,7 +168,7 @@
       navContact: "联系",
       copyLabel: "复制",
       copiedLabel: "已复制 ✓",
-      intro1: "我是 Tide，厦门大学通信工程在读（2028 届），专注 <strong>AI Agent 系统</strong>与 <strong>Go / Rust 后端工程</strong>。已向 <code>modelcontextprotocol/go-sdk</code>、<code>dolthub/dolt</code>、<code>redis/go-redis</code>、<code>gofr-dev/gofr</code>、<code>nats-io/nats.go</code>、<code>go-task/task</code>、<code>uber/kraken</code> 等 7 个开源项目合入 11 个 Bug 修复与回归测试。目前正寻找 <strong>AI Agent 或后端开发实习</strong>。",
+      intro1: "我是 Tide，厦门大学通信工程在读（2028 届），专注 <strong>AI Agent 系统</strong>与 <strong>Go / Rust 后端工程</strong>。已向 <code>modelcontextprotocol/go-sdk</code>、<code>dolthub/dolt</code>、<code>redis/go-redis</code>、<code>gofr-dev/gofr</code>、<code>nats-io/nats.go</code>、<code>go-task/task</code>、<code>uber/kraken</code> 等 7 个开源项目合入 12 个 Bug 修复与回归测试。目前正寻找 <strong>AI Agent 或后端开发实习</strong>。",
       sumOssLbl: "开源上游项目",
       sumPrLbl: "已合并 Bug 修复",
       sumStackLbl: "系统工程与 Agent",
