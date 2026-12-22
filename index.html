@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tide · AI Agent &amp; Go/Rust Backend · Xiamen University</title>
-<meta id="metaDesc" name="description" content="Tide's homepage — Xiamen University undergrad building AI agent systems and Go/Rust backends, with 12 merged fixes across 7 upstream open-source projects.">
+<meta id="metaDesc" name="description" content="Tide's homepage — Xiamen University undergrad building AI agent systems and Go/Rust backends, with 13 merged fixes across 8 upstream open-source projects.">
 <script>
 (function(){
   try {
@@ -81,15 +81,15 @@
 
     <!-- Intro + Summary Strip -->
     <section class="intro" id="intro">
-      <p data-i18n="intro1">I'm Tide, a Communication Engineering undergrad at Xiamen University (Class of 2028), focused on <strong>AI agent systems</strong> and <strong>Go / Rust backend engineering</strong>. I've merged 12 bug fixes and regression tests across 7 upstream open-source projects—including <code>modelcontextprotocol/go-sdk</code>, <code>dolthub/dolt</code>, <code>redis/go-redis</code>, <code>gofr-dev/gofr</code>, <code>nats-io/nats.go</code>, <code>go-task/task</code>, and <code>uber/kraken</code>. Currently seeking an <strong>AI Agent or Backend Engineering internship</strong>.</p>
+      <p data-i18n="intro1">I'm Tide, a Communication Engineering undergrad at Xiamen University (Class of 2028), focused on <strong>AI agent systems</strong> and <strong>Go / Rust backend engineering</strong>. I've merged 13 bug fixes and regression tests across 8 upstream open-source projects—including <code>openclaw/openclaw</code>, <code>dolthub/dolt</code>, and <code>redis/go-redis</code>. Currently seeking an <strong>AI Agent or Backend Engineering internship</strong>.</p>
 
       <div class="summary-strip">
         <div class="summary-cell">
-          <div class="s-num">7</div>
+          <div class="s-num">8</div>
           <div class="s-lbl" data-i18n="sumOssLbl">Upstream OSS Projects</div>
         </div>
         <div class="summary-cell">
-          <div class="s-num">12</div>
+          <div class="s-num">13</div>
           <div class="s-lbl" data-i18n="sumPrLbl">Merged Bug Fixes</div>
         </div>
         <div class="summary-cell">
@@ -232,11 +232,36 @@
     <section id="cases">
       <div class="sec-head">
         <div class="sec-label"><span data-i18n="secCases">Case Studies — Upstream Fixes</span></div>
-        <button type="button" class="toggle-all-btn" id="cases-toggle-all">Expand all (7)</button>
+        <button type="button" class="toggle-all-btn" id="cases-toggle-all">Expand all (8)</button>
       </div>
 
       <div class="case-list">
-        <!-- 1. MCP Go SDK (Dec 7) -->
+        <!-- 1. openclaw (Dec 22) -->
+        <details class="case-item" open>
+          <summary>
+            <div class="case-sum-main">
+              <div class="case-meta-row">
+                <span class="case-proj">OPENCLAW / OPENCLAW</span>
+                <span class="case-star">396k★</span>
+                <span class="case-date">2026-12-22</span>
+              </div>
+              <h3 data-i18n="c8t">Antigravity startup errors sent chat users setup instructions they could not use</h3>
+              <p class="case-brief" data-i18n="c8b">Split the short user-facing message from full desktop diagnostics.</p>
+            </div>
+            <span class="case-chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="case-content">
+            <div class="case-row"><span class="k" data-i18n="lblProblem">Problem</span><div class="v" data-i18n="c8p"></div></div>
+            <div class="case-row"><span class="k" data-i18n="lblCause">Root Cause</span><div class="v" data-i18n="c8q"></div></div>
+            <div class="case-row"><span class="k" data-i18n="lblFix">Fix</span><div class="v" data-i18n="c8r"></div></div>
+            <div class="case-foot">
+              <span class="merged" data-i18n="merged8">Merged · Dec 22, 2026</span>
+              <a href="https://github.com/openclaw/openclaw/pull/229242" target="_blank" rel="noopener" data-i18n="prLink8">PR #229242 (closes #229151) ↗</a>
+            </div>
+          </div>
+        </details>
+
+        <!-- 2. MCP Go SDK (Dec 7) -->
         <details class="case-item" open>
           <summary>
             <div class="case-sum-main">
@@ -432,6 +457,7 @@
       </div>
 
       <ul class="news">
+        <li><span class="date">2026-12-22</span><span class="txt" data-i18n="news14"></span></li>
         <li><span class="date">2026-12-16</span><span class="txt" data-i18n="news13"><b>PR merged into nats-io/nats.go</b>: fixed an OrderedConsumer permanently bricking after a failed Consume/Messages/Fetch start.</span></li>
         <li><span class="date">2026-12-10</span><span class="txt" data-i18n="news12"></span></li>
         <li><span class="date">2026-12-07</span><span class="txt" data-i18n="news11"></span></li>
