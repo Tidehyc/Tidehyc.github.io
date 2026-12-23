@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tide · AI Agent &amp; Go/Rust Backend · Xiamen University</title>
-<meta id="metaDesc" name="description" content="Tide's homepage — Xiamen University undergrad building AI agent systems and Go/Rust backends, with 13 merged fixes across 8 upstream open-source projects.">
+<meta id="metaDesc" name="description" content="Tide's homepage — Xiamen University undergrad building AI agent systems and Go/Rust backends, with 14 merged fixes across 9 upstream open-source projects.">
 <script>
 (function(){
   try {
@@ -81,15 +81,15 @@
 
     <!-- Intro + Summary Strip -->
     <section class="intro" id="intro">
-      <p data-i18n="intro1">I'm Tide, a Communication Engineering undergrad at Xiamen University (Class of 2028), focused on <strong>AI agent systems</strong> and <strong>Go / Rust backend engineering</strong>. I've merged 13 bug fixes and regression tests across 8 upstream open-source projects—including <code>openclaw/openclaw</code>, <code>dolthub/dolt</code>, and <code>redis/go-redis</code>. Currently seeking an <strong>AI Agent or Backend Engineering internship</strong>.</p>
+      <p data-i18n="intro1">I'm Tide, a Communication Engineering undergrad at Xiamen University (Class of 2028), focused on <strong>AI agent systems</strong> and <strong>Go / Rust backend engineering</strong>. I've merged 14 bug fixes and regression tests across 9 upstream open-source projects—including <code>openclaw/openclaw</code>, <code>dolthub/dolt</code>, and <code>redis/go-redis</code>. Currently seeking an <strong>AI Agent or Backend Engineering internship</strong>.</p>
 
       <div class="summary-strip">
         <div class="summary-cell">
-          <div class="s-num">8</div>
+          <div class="s-num">9</div>
           <div class="s-lbl" data-i18n="sumOssLbl">Upstream OSS Projects</div>
         </div>
         <div class="summary-cell">
-          <div class="s-num">13</div>
+          <div class="s-num">14</div>
           <div class="s-lbl" data-i18n="sumPrLbl">Merged Bug Fixes</div>
         </div>
         <div class="summary-cell">
@@ -232,10 +232,35 @@
     <section id="cases">
       <div class="sec-head">
         <div class="sec-label"><span data-i18n="secCases">Case Studies — Upstream Fixes</span></div>
-        <button type="button" class="toggle-all-btn" id="cases-toggle-all">Expand all (8)</button>
+        <button type="button" class="toggle-all-btn" id="cases-toggle-all">Expand all (9)</button>
       </div>
 
       <div class="case-list">
+        <!-- 1. kata-containers (Dec 22) -->
+        <details class="case-item" open>
+          <summary>
+            <div class="case-sum-main">
+              <div class="case-meta-row">
+                <span class="case-proj">KATA-CONTAINERS / KATA-CONTAINERS</span>
+                <span class="case-star">9.4k★</span>
+                <span class="case-date">2026-12-22</span>
+              </div>
+              <h3 data-i18n="c9t">An unknown initdata digest algorithm panicked the Go runtime</h3>
+              <p class="case-brief" data-i18n="c9b">Returned an unsupported-algorithm error instead of writing through a nil hash.</p>
+            </div>
+            <span class="case-chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="case-content">
+            <div class="case-row"><span class="k" data-i18n="lblProblem">Problem</span><div class="v" data-i18n="c9p"></div></div>
+            <div class="case-row"><span class="k" data-i18n="lblCause">Root Cause</span><div class="v" data-i18n="c9q"></div></div>
+            <div class="case-row"><span class="k" data-i18n="lblFix">Fix</span><div class="v" data-i18n="c9r"></div></div>
+            <div class="case-foot">
+              <span class="merged" data-i18n="merged9">Merged · Dec 22, 2026</span>
+              <a href="https://github.com/kata-containers/kata-containers/pull/14737" target="_blank" rel="noopener" data-i18n="prLink9">PR #14737 (related #14703) ↗</a>
+            </div>
+          </div>
+        </details>
+
         <!-- 1. openclaw (Dec 22) -->
         <details class="case-item" open>
           <summary>
@@ -457,6 +482,7 @@
       </div>
 
       <ul class="news">
+        <li><span class="date">2026-12-22</span><span class="txt" data-i18n="news15"></span></li>
         <li><span class="date">2026-12-22</span><span class="txt" data-i18n="news14"></span></li>
         <li><span class="date">2026-12-16</span><span class="txt" data-i18n="news13"><b>PR merged into nats-io/nats.go</b>: fixed an OrderedConsumer permanently bricking after a failed Consume/Messages/Fetch start.</span></li>
         <li><span class="date">2026-12-10</span><span class="txt" data-i18n="news12"></span></li>

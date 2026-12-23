@@ -6,7 +6,7 @@
   var I18N = {
     en: {
       metaTitle: "Tide · AI Agent & Go/Rust Backend · Xiamen University",
-      metaDesc: "Tide's homepage — Xiamen University undergrad building AI agent systems and Go/Rust backends, with 13 merged fixes across 8 upstream open-source projects.",
+      metaDesc: "Tide's homepage — Xiamen University undergrad building AI agent systems and Go/Rust backends, with 14 merged fixes across 9 upstream open-source projects.",
       avatarAlt: "Tide's GitHub avatar",
       role: "AI Agent · Go & Rust Backend",
       affiliation: "Xiamen University · Class of 2028",
@@ -16,7 +16,7 @@
       navContact: "Contact",
       copyLabel: "Copy",
       copiedLabel: "Copied ✓",
-      intro1: "I'm Tide, a Communication Engineering undergrad at Xiamen University (Class of 2028), focused on <strong>AI agent systems</strong> and <strong>Go / Rust backend engineering</strong>. I've merged 13 bug fixes and regression tests across 8 upstream open-source projects—including <code>openclaw/openclaw</code>, <code>dolthub/dolt</code>, and <code>redis/go-redis</code>. Currently seeking an <strong>AI Agent or Backend Engineering internship</strong>.",
+      intro1: "I'm Tide, a Communication Engineering undergrad at Xiamen University (Class of 2028), focused on <strong>AI agent systems</strong> and <strong>Go / Rust backend engineering</strong>. I've merged 14 bug fixes and regression tests across 9 upstream open-source projects—including <code>openclaw/openclaw</code>, <code>dolthub/dolt</code>, and <code>redis/go-redis</code>. Currently seeking an <strong>AI Agent or Backend Engineering internship</strong>.",
       sumOssLbl: "Upstream OSS Projects",
       sumPrLbl: "Merged Bug Fixes",
       sumStackLbl: "Systems & Agent Harness",
@@ -29,7 +29,7 @@
       secCases: "Case Studies — Upstream Fixes",
       secActivity: "News & Activity",
       secContact: "Contact",
-      expandAll: "Expand all (8)",
+      expandAll: "Expand all (9)",
       collapseAll: "Collapse all",
       lblProblem: "Problem",
       lblCause: "Root Cause",
@@ -71,6 +71,14 @@
       tutorialLink: "Interactive Tutorial ↗",
 
       /* Case Studies (Reverse-chronological: 7 -> 6 -> 5 -> 4 -> 1 -> 2 -> 3) */
+      c9t: "An unknown initdata digest algorithm panicked the Go runtime",
+      c9b: "Returned an unsupported-algorithm error instead of writing through a nil hash.",
+      c9p: "An OCI <code>initdata</code> annotation with an unknown or empty digest algorithm crashed <code>addHypervisorInitdataOverrides</code> instead of returning an error.",
+      c9q: "The algorithm switch handled only <code>sha256</code>, <code>sha384</code>, and <code>sha512</code> with no <code>default</code> branch, leaving the hash nil before <code>h.Write()</code>.",
+      c9r: "Added a <code>default</code> branch that returns an unsupported-algorithm error before modifying hypervisor config, matching the Rust side, with regression tests for <code>md5</code> and the empty algorithm.",
+      merged9: "Merged · Dec 22, 2026",
+      prLink9: "PR #14737 (related #14703) ↗",
+
       c8t: "Antigravity startup errors sent chat users setup instructions they could not use",
       c8b: "Split the short user-facing message from full desktop diagnostics.",
       c8p: "When Antigravity failed to start, Telegram and other chat users received desktop setup instructions they could not act on from chat.",
@@ -143,6 +151,7 @@
       statMaxLabel: "Peak day",
       newsMore: "Show earlier updates (5)",
       newsLess: "Show less",
+      news15: "<b>PR merged into kata-containers/kata-containers</b> (<a href=\"https://github.com/kata-containers/kata-containers/pull/14737\">#14737</a>): unknown or empty initdata digest algorithms now return an error instead of panicking the Go runtime.",
       news14: "<b>PR merged into openclaw/openclaw</b> (<a href=\"https://github.com/openclaw/openclaw/pull/229242\" target=\"_blank\" rel=\"noopener\">#229242</a>): stopped sending Antigravity desktop setup instructions to chat users who cannot use them.",
       news13: "<b>PR merged into nats-io/nats.go</b> (<a href=\"https://github.com/nats-io/nats.go/pull/2313\" target=\"_blank\" rel=\"noopener\">#2313</a>): fixed an OrderedConsumer permanently bricking after a failed Consume/Messages/Fetch start.",
       news12: "<b>Merged into dolthub/dolt</b> (<a href=\"https://github.com/dolthub/go-mysql-server/pull/4220\" target=\"_blank\" rel=\"noopener\">#4220</a>): <code>DELETE FROM db.tbl</code> without <code>WHERE</code> no longer fails with \"database not found\" when no DB is selected.",
@@ -167,7 +176,7 @@
 
     cn: {
       metaTitle: "Tide · AI Agent 与 Go/Rust 后端 · 厦门大学",
-      metaDesc: "Tide 的个人主页：厦门大学在读，专注 AI Agent 系统与 Go/Rust 后端工程，已向 8 个开源项目合入 13 个 Bug 修复与回归测试。",
+      metaDesc: "Tide 的个人主页：厦门大学在读，专注 AI Agent 系统与 Go/Rust 后端工程，已向 9 个开源项目合入 14 个 Bug 修复与回归测试。",
       avatarAlt: "Tide 的 GitHub 头像",
       role: "AI Agent · Go & Rust 后端",
       affiliation: "厦门大学 · 2028 届",
@@ -177,7 +186,7 @@
       navContact: "联系",
       copyLabel: "复制",
       copiedLabel: "已复制 ✓",
-      intro1: "我是 Tide，厦门大学通信工程在读（2028 届），专注 <strong>AI Agent 系统</strong>与 <strong>Go / Rust 后端工程</strong>。已向 <code>openclaw/openclaw</code>、<code>dolthub/dolt</code>、<code>redis/go-redis</code> 等 8 个开源项目合入 13 个 Bug 修复与回归测试。目前正寻找 <strong>AI Agent 或后端开发实习</strong>。",
+      intro1: "我是 Tide，厦门大学通信工程在读（2028 届），专注 <strong>AI Agent 系统</strong>与 <strong>Go / Rust 后端工程</strong>。已向 <code>openclaw/openclaw</code>、<code>dolthub/dolt</code>、<code>redis/go-redis</code> 等 9 个开源项目合入 14 个 Bug 修复与回归测试。目前正寻找 <strong>AI Agent 或后端开发实习</strong>。",
       sumOssLbl: "开源上游项目",
       sumPrLbl: "已合并 Bug 修复",
       sumStackLbl: "系统工程与 Agent",
@@ -190,7 +199,7 @@
       secCases: "开源案例 · Upstream Fixes",
       secActivity: "动态 · Activity",
       secContact: "联系 · Contact",
-      expandAll: "展开全部 (8)",
+      expandAll: "展开全部 (9)",
       collapseAll: "收起全部",
       lblProblem: "问题",
       lblCause: "根因",
@@ -232,6 +241,14 @@
       tutorialLink: "交互式教程 ↗",
 
       /* Case Studies */
+      c9t: "未知 initdata digest 算法让 Go runtime 直接 panic",
+      c9b: "改为返回不支持算法错误，不再对 nil hash 调用 Write。",
+      c9p: "OCI <code>initdata</code> 注解指定未知或空 digest 算法时，<code>addHypervisorInitdataOverrides</code> 会崩溃而非返回错误。",
+      c9q: "算法 switch 只处理 <code>sha256</code>、<code>sha384</code>、<code>sha512</code> 且没有 <code>default</code> 分支，hash 保持 nil 后仍调用 <code>h.Write()</code>。",
+      c9r: "补 <code>default</code> 分支，在修改 hypervisor 配置前返回不支持算法错误，与 Rust 侧行为一致，并补 <code>md5</code> 与空算法回归测试。",
+      merged9: "已合并 · 2026-12-22",
+      prLink9: "PR #14737（关联 #14703）↗",
+
       c8t: "Antigravity 启动错误向聊天用户发送无法执行的设置指令",
       c8b: "将简短的用户提示与完整桌面诊断分离。",
       c8p: "Antigravity 启动失败时，Telegram 等聊天用户会收到无法在聊天中执行的桌面设置指令。",
@@ -304,6 +321,7 @@
       statMaxLabel: "单日最高贡献",
       newsMore: "展开更早动态 (5)",
       newsLess: "收起更早动态",
+      news15: "<b>PR 合并入 kata-containers/kata-containers</b>（<a href=\"https://github.com/kata-containers/kata-containers/pull/14737\">#14737</a>）：未知或空 initdata digest 算法改为返回错误，不再让 Go runtime panic。",
       news14: "<b>PR 合并入 openclaw/openclaw</b>（<a href=\"https://github.com/openclaw/openclaw/pull/229242\" target=\"_blank\" rel=\"noopener\">#229242</a>）：不再向聊天用户发送无法执行的 Antigravity 桌面设置指令。",
       news13: "<b>PR 合并入 nats-io/nats.go</b>（<a href=\"https://github.com/nats-io/nats.go/pull/2313\" target=\"_blank\" rel=\"noopener\">#2313</a>）：修掉 OrderedConsumer 在 Consume/Messages/Fetch 启动失败后永久锁死的问题。",
       news12: "<b>PR 合入 dolthub/dolt</b>（<a href=\"https://github.com/dolthub/go-mysql-server/pull/4220\" target=\"_blank\" rel=\"noopener\">#4220</a>）：未选库时 <code>DELETE FROM db.tbl</code> 无 <code>WHERE</code> 不再误报 database not found。",
