@@ -6,7 +6,7 @@
   var I18N = {
     en: {
       metaTitle: "Tide · AI Agent & Go/Rust Backend · Xiamen University",
-      metaDesc: "Tide's homepage — Xiamen University undergrad building AI agent systems and Go/Rust backends, with 17 merged fixes across 11 upstream open-source projects.",
+      metaDesc: "Tide's homepage — Xiamen University undergrad building AI agent systems and Go/Rust backends, with 18 merged fixes across 12 upstream open-source projects.",
       avatarAlt: "Tide's GitHub avatar",
       role: "AI Agent · Go & Rust Backend",
       affiliation: "Xiamen University · Class of 2028",
@@ -16,7 +16,7 @@
       navContact: "Contact",
       copyLabel: "Copy",
       copiedLabel: "Copied ✓",
-      intro1: "I'm Tide, a Communication Engineering undergrad at Xiamen University (Class of 2028), focused on <strong>AI agent systems</strong> and <strong>Go / Rust backend engineering</strong>. I've merged 17 bug fixes and regression tests across 11 upstream open-source projects—including <code>openclaw/openclaw</code>, <code>go-gitea/gitea</code>, and <code>dolthub/dolt</code>. Currently seeking an <strong>AI Agent or Backend Engineering internship</strong>.",
+      intro1: "I'm Tide, a Communication Engineering undergrad at Xiamen University (Class of 2028), focused on <strong>AI agent systems</strong> and <strong>Go / Rust backend engineering</strong>. I've merged 18 bug fixes and regression tests across 12 upstream open-source projects—including <code>openclaw/openclaw</code>, <code>Significant-Gravitas/AutoGPT</code>, and <code>go-gitea/gitea</code>. Currently seeking an <strong>AI Agent or Backend Engineering internship</strong>.",
       sumOssLbl: "Upstream OSS Projects",
       sumPrLbl: "Merged Bug Fixes",
       sumStackLbl: "Systems & Agent Harness",
@@ -151,6 +151,7 @@
       statMaxLabel: "Peak day",
       newsMore: "Show earlier updates (5)",
       newsLess: "Show less",
+      news19: "<b>PR merged into Significant-Gravitas/AutoGPT</b> (<a href=\"https://github.com/Significant-Gravitas/AutoGPT/pull/18147\" target=\"_blank\" rel=\"noopener\">#18147</a>): tag and branch names are now percent-encoded in GitHub tree URLs so special characters no longer break the link.",
       news18: "<b>PR merged into go-gitea/gitea</b> (<a href=\"https://github.com/go-gitea/gitea/pull/41089\" target=\"_blank\" rel=\"noopener\">#41089</a>): the API now rejects whitespace-only issue, pull request and milestone titles instead of creating untitled entries.",
       news17: "<b>PR merged into mostlygeek/llama-swap</b> (<a href=\"https://github.com/mostlygeek/llama-swap/pull/1548\" target=\"_blank\" rel=\"noopener\">#1548</a>): empty Accept-Encoding headers are now deleted after filtering instead of being forwarded.",
       news16: "<b>PR merged into openclaw/openclaw</b> (<a href=\"https://github.com/openclaw/openclaw/pull/231015\" target=\"_blank\" rel=\"noopener\">#231015</a>): fixed the personal-assistant quick start so it works on an already-onboarded install.",
@@ -179,7 +180,7 @@
 
     cn: {
       metaTitle: "Tide · AI Agent 与 Go/Rust 后端 · 厦门大学",
-      metaDesc: "Tide 的个人主页：厦门大学在读，专注 AI Agent 系统与 Go/Rust 后端工程，已向 11 个开源项目合入 17 个 Bug 修复与回归测试。",
+      metaDesc: "Tide 的个人主页：厦门大学在读，专注 AI Agent 系统与 Go/Rust 后端工程，已向 12 个开源项目合入 18 个 Bug 修复与回归测试。",
       avatarAlt: "Tide 的 GitHub 头像",
       role: "AI Agent · Go & Rust 后端",
       affiliation: "厦门大学 · 2028 届",
@@ -189,7 +190,7 @@
       navContact: "联系",
       copyLabel: "复制",
       copiedLabel: "已复制 ✓",
-      intro1: "我是 Tide，厦门大学通信工程在读（2028 届），专注 <strong>AI Agent 系统</strong>与 <strong>Go / Rust 后端工程</strong>。已向 <code>openclaw/openclaw</code>、<code>go-gitea/gitea</code>、<code>dolthub/dolt</code> 等 11 个开源项目合入 17 个 Bug 修复与回归测试。目前正寻找 <strong>AI Agent 或后端开发实习</strong>。",
+      intro1: "我是 Tide，厦门大学通信工程在读（2028 届），专注 <strong>AI Agent 系统</strong>与 <strong>Go / Rust 后端工程</strong>。已向 <code>openclaw/openclaw</code>、<code>Significant-Gravitas/AutoGPT</code>、<code>go-gitea/gitea</code> 等 12 个开源项目合入 18 个 Bug 修复与回归测试。目前正寻找 <strong>AI Agent 或后端开发实习</strong>。",
       sumOssLbl: "开源上游项目",
       sumPrLbl: "已合并 Bug 修复",
       sumStackLbl: "系统工程与 Agent",
@@ -324,6 +325,7 @@
       statMaxLabel: "单日最高贡献",
       newsMore: "展开更早动态 (5)",
       newsLess: "收起更早动态",
+      news19: "<b>PR 合并入 Significant-Gravitas/AutoGPT</b>（<a href=\"https://github.com/Significant-Gravitas/AutoGPT/pull/18147\" target=\"_blank\" rel=\"noopener\">#18147</a>）：GitHub tree 链接现在会对标签/分支名做 percent-encode，特殊字符不再拼坏 URL。",
       news18: "<b>PR 合并入 go-gitea/gitea</b>（<a href=\"https://github.com/go-gitea/gitea/pull/41089\" target=\"_blank\" rel=\"noopener\">#41089</a>）：API 现在会拒绝纯空格的 issue、PR 与里程碑标题，不再创建无标题条目。",
       news17: "<b>PR 合并入 mostlygeek/llama-swap</b>（<a href=\"https://github.com/mostlygeek/llama-swap/pull/1548\" target=\"_blank\" rel=\"noopener\">#1548</a>）：Accept-Encoding 过滤后为空时删除该头，不再转发空头。",
       news16: "<b>PR 合并入 openclaw/openclaw</b>（<a href=\"https://github.com/openclaw/openclaw/pull/231015\" target=\"_blank\" rel=\"noopener\">#231015</a>）：修复个人助手快速上手，使其在已 onboard 的安装上也能跑通。",
