@@ -11,11 +11,30 @@ window.OSS_DATA = {
         {
           "number": 232745,
           "url": "https://github.com/openclaw/openclaw/pull/232745",
+          "closes": "#232730",
           "mergedAt": "2026-12-25",
-          "featured": false,
+          "featured": true,
+          "featuredOrder": 1,
           "summary": {
             "en": "Browser sign-in card in Claude Code chats now survives a page reload instead of vanishing while the agent waits.",
             "cn": "修复 Claude Code 聊天中浏览器登录卡刷新页面后消失、agent 干等的问题"
+          },
+          "readme": "修复 Claude Code 聊天刷新后浏览器登录卡消失导致 Agent 干等 15 分钟的问题：新增 WeakMap 缓存的 `hasBrowserToolHistory` 检测 `mcp__openclaw__browser` 历史以触发 Gateway 恢复，并补双侧回归测试",
+          "caseStudy": {
+            "en": {
+              "title": "Browser sign-in card vanished after reloading a Claude Code chat",
+              "brief": "Switched recovery gate from tab-preview details to WeakMap-cached browser tool history detection.",
+              "problem": "When an agent on Claude Code requested a website sign-in, reloading the page or opening the chat in another window made the sign-in card disappear (3/3 repro), leaving the agent waiting 15 minutes until timeout while the built-in engine kept the card.",
+              "cause": "<code>ChatBrowserSignIn</code> only queried the Gateway for a pending sign-in when <code>latestBrowserTabCards</code> found a result carrying <code>details.browserTab</code>. Saved Claude Code history keeps the <code>mcp__openclaw__browser</code> call and text result but omits those tab details, so the UI skipped recovery.",
+              "fix": "Added <code>WeakMap</code>-cached <code>hasBrowserToolHistory</code> in <code>browser-tab-preview.ts</code> using <code>unwrapToolCallForDisplay</code> to normalize the <code>mcp__openclaw__</code> prefix, and wired <code>ChatBrowserSignIn</code>'s <code>recover</code> gate to it—restoring reload recovery while keeping non-browser chats zero-query. Added failing-first and no-query regression tests."
+            },
+            "cn": {
+              "title": "Claude Code 聊天刷新页面后浏览器登录卡消失、Agent 干等超时",
+              "brief": "将恢复触发门控从 tab 预览详情改为 WeakMap 缓存的浏览器工具历史检测。",
+              "problem": "Claude Code 会话请求用户登录网站时，刷新页面或新开窗口会导致聊天内的登录卡彻底消失（3/3 必现），Agent 在后台干等 15 分钟直至超时误判取消，而内置引擎可正常保留卡片。",
+              "cause": "<code>ChatBrowserSignIn</code> 仅在 <code>latestBrowserTabCards</code> 找到带 <code>details.browserTab</code> 的结果时才向 Gateway 查询待完成登录；而保存后的 Claude Code 历史仅保留 <code>mcp__openclaw__browser</code> 调用与文本结果、不含该字段，导致前端误判未使用过浏览器而跳过恢复。",
+              "fix": "在 <code>browser-tab-preview.ts</code> 新增按历史数组做 <code>WeakMap</code> 缓存的 <code>hasBrowserToolHistory</code>，复用 <code>unwrapToolCallForDisplay</code> 归一 <code>mcp__openclaw__</code> 前缀，并将 <code>ChatBrowserSignIn</code> 的 <code>recover</code> 门控切换至此——既恢复刷新后的登录卡，又保持未用浏览器会话零额外查询，并补齐先失败后通过与无查询双侧回归测试。"
+            }
           }
         },
         {
@@ -43,8 +62,7 @@ window.OSS_DATA = {
           "url": "https://github.com/openclaw/openclaw/pull/229242",
           "closes": "#229151",
           "mergedAt": "2026-12-22",
-          "featured": true,
-          "featuredOrder": 1,
+          "featured": false,
           "summary": {
             "en": "Stopped sending Antigravity desktop setup instructions to chat users who cannot use them.",
             "cn": "修复 Antigravity 启动错误向聊天用户发送无法执行的桌面设置指令，改为简短提示并保留完整诊断"
