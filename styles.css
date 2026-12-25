@@ -749,6 +749,147 @@ section {
   font-weight: 600;
 }
 
+/* ---------- Repo-Grouped Archive Card ---------- */
+.archive-card {
+  margin-top: 18px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 22px;
+  box-shadow: var(--shadow-sm);
+}
+.archive-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.archive-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+}
+.archive-sub {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--faint);
+  margin-top: 2px;
+}
+.repo-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 14px;
+}
+.repo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 11px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.repo-chip:hover {
+  color: var(--orange);
+  border-color: var(--orange);
+}
+.repo-chip.active {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: var(--on-orange);
+}
+.repo-chip .chip-count {
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.archive-body {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.archive-body[hidden] { display: none; }
+
+.archive-repo-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.archive-repo-name {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+.archive-repo-count {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--faint);
+}
+.archive-pr-list {
+  list-style: none;
+  margin-top: 6px;
+}
+.archive-pr-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--bg-soft);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.archive-pr-row:last-child { border-bottom: none; }
+.archive-pr-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+.archive-pr-num {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  min-width: 52px;
+  white-space: nowrap;
+}
+.archive-pr-date {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--faint);
+  white-space: nowrap;
+}
+.archive-pr-desc {
+  flex: 1;
+  min-width: 0;
+  color: var(--muted);
+}
+.archive-pr-badge {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--orange);
+  background: var(--orange-dim);
+  border-radius: 999px;
+  padding: 1px 7px;
+  white-space: nowrap;
+}
+
 /* ---------- Activity & Heatmap ---------- */
 .activity-card {
   background: var(--card);
@@ -821,54 +962,6 @@ section {
 .legend i.l2 { background: var(--cell-2); }
 .legend i.l3 { background: var(--cell-3); }
 .legend i.l4 { background: var(--cell-4); }
-
-/* News Timeline */
-.news { list-style: none; }
-.news li {
-  display: flex;
-  gap: 16px;
-  align-items: baseline;
-  padding: 9px 0;
-  border-bottom: 1px dashed var(--border);
-  font-size: 14.8px;
-}
-.news li[hidden] { display: none; }
-.news li:last-child { border-bottom: none; }
-.news .date {
-  flex: 0 0 98px;
-  color: var(--faint);
-  font-size: 12.5px;
-  font-family: var(--font-mono);
-  position: relative;
-  padding-left: 14px;
-  white-space: nowrap;
-}
-.news .date::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 8px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--orange);
-}
-.news .txt { color: var(--muted); }
-.news .txt b { color: var(--text); font-weight: 600; }
-
-.news-more-btn {
-  margin-top: 12px;
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  color: var(--orange);
-  background: transparent;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 5px 14px;
-  cursor: pointer;
-  transition: border-color 0.15s, background 0.15s;
-}
-.news-more-btn:hover { border-color: var(--orange); background: var(--orange-dim); }
 
 .events { margin-top: 24px; }
 .events .ev-title {
@@ -965,8 +1058,11 @@ footer {
   .case-date { margin-left: 0; }
 }
 
+@media (max-width: 640px) {
+  .archive-pr-row { flex-direction: column; gap: 3px; }
+  .archive-pr-num { min-width: 0; }
+}
+
 @media (max-width: 520px) {
   .summary-strip { grid-template-columns: 1fr; }
-  .news li { flex-direction: column; gap: 3px; }
-  .news .date { flex: none; }
 }

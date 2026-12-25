@@ -85,11 +85,11 @@
 
       <div class="summary-strip">
         <div class="summary-cell">
-          <div class="s-num">12</div>
+          <div class="s-num" id="sum-oss-count">12</div>
           <div class="s-lbl" data-i18n="sumOssLbl">Upstream OSS Projects</div>
         </div>
         <div class="summary-cell">
-          <div class="s-num">21</div>
+          <div class="s-num" id="sum-pr-count">21</div>
           <div class="s-lbl" data-i18n="sumPrLbl">Merged Bug Fixes</div>
         </div>
         <div class="summary-cell">
@@ -228,245 +228,32 @@
       </article>
     </section>
 
-    <!-- Case Studies (Reverse-Chronological, Top 2 Open) -->
+    <!-- Case Studies (Top Featured) + Repo-Grouped Archive -->
     <section id="cases">
       <div class="sec-head">
         <div class="sec-label"><span data-i18n="secCases">Case Studies — Upstream Fixes</span></div>
-        <button type="button" class="toggle-all-btn" id="cases-toggle-all">Expand all (9)</button>
+        <button type="button" class="toggle-all-btn" id="cases-toggle-all">Expand all (5)</button>
       </div>
 
-      <div class="case-list">
-        <!-- 1. kata-containers (Dec 22) -->
-        <details class="case-item" open>
-          <summary>
-            <div class="case-sum-main">
-              <div class="case-meta-row">
-                <span class="case-proj">KATA-CONTAINERS / KATA-CONTAINERS</span>
-                <span class="case-star">9.4k★</span>
-                <span class="case-date">2026-12-22</span>
-              </div>
-              <h3 data-i18n="c9t">An unknown initdata digest algorithm panicked the Go runtime</h3>
-              <p class="case-brief" data-i18n="c9b">Returned an unsupported-algorithm error instead of writing through a nil hash.</p>
-            </div>
-            <span class="case-chevron" aria-hidden="true">▾</span>
-          </summary>
-          <div class="case-content">
-            <div class="case-row"><span class="k" data-i18n="lblProblem">Problem</span><div class="v" data-i18n="c9p"></div></div>
-            <div class="case-row"><span class="k" data-i18n="lblCause">Root Cause</span><div class="v" data-i18n="c9q"></div></div>
-            <div class="case-row"><span class="k" data-i18n="lblFix">Fix</span><div class="v" data-i18n="c9r"></div></div>
-            <div class="case-foot">
-              <span class="merged" data-i18n="merged9">Merged · Dec 22, 2026</span>
-              <a href="https://github.com/kata-containers/kata-containers/pull/14737" target="_blank" rel="noopener" data-i18n="prLink9">PR #14737 (related #14703) ↗</a>
-            </div>
-          </div>
-        </details>
+      <div class="case-list" id="case-list"></div>
 
-        <!-- 1. openclaw (Dec 22) -->
-        <details class="case-item" open>
-          <summary>
-            <div class="case-sum-main">
-              <div class="case-meta-row">
-                <span class="case-proj">OPENCLAW / OPENCLAW</span>
-                <span class="case-star">396k★</span>
-                <span class="case-date">2026-12-22</span>
-              </div>
-              <h3 data-i18n="c8t">Antigravity startup errors sent chat users setup instructions they could not use</h3>
-              <p class="case-brief" data-i18n="c8b">Split the short user-facing message from full desktop diagnostics.</p>
-            </div>
-            <span class="case-chevron" aria-hidden="true">▾</span>
-          </summary>
-          <div class="case-content">
-            <div class="case-row"><span class="k" data-i18n="lblProblem">Problem</span><div class="v" data-i18n="c8p"></div></div>
-            <div class="case-row"><span class="k" data-i18n="lblCause">Root Cause</span><div class="v" data-i18n="c8q"></div></div>
-            <div class="case-row"><span class="k" data-i18n="lblFix">Fix</span><div class="v" data-i18n="c8r"></div></div>
-            <div class="case-foot">
-              <span class="merged" data-i18n="merged8">Merged · Dec 22, 2026</span>
-              <a href="https://github.com/openclaw/openclaw/pull/229242" target="_blank" rel="noopener" data-i18n="prLink8">PR #229242 (closes #229151) ↗</a>
-            </div>
+      <div class="archive-card" id="oss-archive">
+        <div class="archive-head">
+          <div class="archive-head-info">
+            <div class="archive-title" id="archive-title">All Merged PRs</div>
+            <div class="archive-sub" id="archive-sub"></div>
           </div>
-        </details>
-
-        <!-- 2. MCP Go SDK (Dec 7) -->
-        <details class="case-item" open>
-          <summary>
-            <div class="case-sum-main">
-              <div class="case-meta-row">
-                <span class="case-proj">MODELCONTEXTPROTOCOL / GO-SDK</span>
-                <span class="case-star">5.4k★</span>
-                <span class="case-date">2026-12-07</span>
-              </div>
-              <h3 data-i18n="c7t">A late subscriptions/listen could hang ServerSession.Close forever</h3>
-              <p class="case-brief" data-i18n="c7b">Closed a race window between Close() snapshot and listen registration under ss.mu.</p>
-            </div>
-            <span class="case-chevron" aria-hidden="true">▾</span>
-          </summary>
-          <div class="case-content">
-            <div class="case-row"><span class="k" data-i18n="lblProblem">Problem</span><div class="v" data-i18n="c7p"></div></div>
-            <div class="case-row"><span class="k" data-i18n="lblCause">Root Cause</span><div class="v" data-i18n="c7q"></div></div>
-            <div class="case-row"><span class="k" data-i18n="lblFix">Fix</span><div class="v" data-i18n="c7r"></div></div>
-            <div class="case-foot">
-              <span class="merged" data-i18n="merged7">Merged · Dec 7, 2026</span>
-              <a href="https://github.com/modelcontextprotocol/go-sdk/pull/1572" target="_blank" rel="noopener" data-i18n="prLink7">PR #1572 (closes #1568) ↗</a>
-            </div>
-          </div>
-        </details>
-
-        <!-- 2. gofr (Dec 3) -->
-        <details class="case-item" open>
-          <summary>
-            <div class="case-sum-main">
-              <div class="case-meta-row">
-                <span class="case-proj">GOFR-DEV / GOFR</span>
-                <span class="case-star">20.8k★</span>
-                <span class="case-date">2026-12-03</span>
-              </div>
-              <h3 data-i18n="c6t">A stray Upgrade header could hijack any plain GET route and leak FDs</h3>
-              <p class="case-brief" data-i18n="c6b">Restricted WebSocket upgrade middleware to marked routes and switched hub keys to server UUIDs.</p>
-            </div>
-            <span class="case-chevron" aria-hidden="true">▾</span>
-          </summary>
-          <div class="case-content">
-            <div class="case-row"><span class="k" data-i18n="lblProblem">Problem</span><div class="v" data-i18n="c6p"></div></div>
-            <div class="case-row"><span class="k" data-i18n="lblCause">Root Cause</span><div class="v" data-i18n="c6q"></div></div>
-            <div class="case-row"><span class="k" data-i18n="lblFix">Fix</span><div class="v" data-i18n="c6r"></div></div>
-            <div class="case-foot">
-              <span class="merged" data-i18n="merged6">Merged · Dec 3, 2026</span>
-              <a href="https://github.com/gofr-dev/gofr/pull/4662" target="_blank" rel="noopener" data-i18n="prLink6">PR #4662 (closes #4635) ↗</a>
-            </div>
-          </div>
-        </details>
-
-        <!-- 3. nats.go (Dec 2) -->
-        <details class="case-item">
-          <summary>
-            <div class="case-sum-main">
-              <div class="case-meta-row">
-                <span class="case-proj">NATS-IO / NATS.GO</span>
-                <span class="case-star">6.8k★</span>
-                <span class="case-date">2026-12-02</span>
-              </div>
-              <h3 data-i18n="c5t">Close() couldn't interrupt a blocked JetStream Object Store read</h3>
-              <p class="case-brief" data-i18n="c5b">Moved blocking net.Conn.Read outside the object mutex so Close() no longer deadlocks.</p>
-            </div>
-            <span class="case-chevron" aria-hidden="true">▾</span>
-          </summary>
-          <div class="case-content">
-            <div class="case-row"><span class="k" data-i18n="lblProblem">Problem</span><div class="v" data-i18n="c5p"></div></div>
-            <div class="case-row"><span class="k" data-i18n="lblCause">Root Cause</span><div class="v" data-i18n="c5q"></div></div>
-            <div class="case-row"><span class="k" data-i18n="lblFix">Fix</span><div class="v" data-i18n="c5r"></div></div>
-            <div class="case-foot">
-              <span class="merged" data-i18n="merged5">Merged · Dec 2, 2026</span>
-              <a href="https://github.com/nats-io/nats.go/pull/2278" target="_blank" rel="noopener" data-i18n="prLink5">PR #2278 (closes #2273) ↗</a>
-            </div>
-          </div>
-        </details>
-
-        <!-- 4. dolt (Nov 24) -->
-        <details class="case-item">
-          <summary>
-            <div class="case-sum-main">
-              <div class="case-meta-row">
-                <span class="case-proj">DOLTHUB / DOLT</span>
-                <span class="case-star">25k★</span>
-                <span class="case-date">2026-11-24</span>
-              </div>
-              <h3 data-i18n="c4t">ST_GeomFromGeoJSON panicked on NULL SRID instead of returning NULL</h3>
-              <p class="case-brief" data-i18n="c4b">Added early SQL NULL short-circuit matching MySQL semantics; merged over a parallel maintainer PR.</p>
-            </div>
-            <span class="case-chevron" aria-hidden="true">▾</span>
-          </summary>
-          <div class="case-content">
-            <div class="case-row"><span class="k" data-i18n="lblProblem">Problem</span><div class="v" data-i18n="c4p"></div></div>
-            <div class="case-row"><span class="k" data-i18n="lblCause">Root Cause</span><div class="v" data-i18n="c4q"></div></div>
-            <div class="case-row"><span class="k" data-i18n="lblFix">Fix</span><div class="v" data-i18n="c4r"></div></div>
-            <div class="case-foot">
-              <span class="merged" data-i18n="merged4">Merged · Nov 24, 2026</span>
-              <a href="https://github.com/dolthub/go-mysql-server/pull/4207" target="_blank" rel="noopener" data-i18n="prLink4">PR #4207 (closes dolt#12600) ↗</a>
-            </div>
-          </div>
-        </details>
-
-        <!-- 5. go-redis (Nov 18) -->
-        <details class="case-item">
-          <summary>
-            <div class="case-sum-main">
-              <div class="case-meta-row">
-                <span class="case-proj">REDIS / GO-REDIS</span>
-                <span class="case-star">22.3k★</span>
-                <span class="case-date">2026-11-18</span>
-              </div>
-              <h3 data-i18n="c1t">False “pool exhausted” right after connection re-authentication</h3>
-              <p class="case-brief" data-i18n="c1b">Added a single non-blocking idle recheck at MaxActiveConns before dialing or failing.</p>
-            </div>
-            <span class="case-chevron" aria-hidden="true">▾</span>
-          </summary>
-          <div class="case-content">
-            <div class="case-row"><span class="k" data-i18n="lblProblem">Problem</span><div class="v" data-i18n="c1p"></div></div>
-            <div class="case-row"><span class="k" data-i18n="lblCause">Root Cause</span><div class="v" data-i18n="c1q"></div></div>
-            <div class="case-row"><span class="k" data-i18n="lblFix">Fix</span><div class="v" data-i18n="c1r"></div></div>
-            <div class="case-foot">
-              <span class="merged" data-i18n="merged1">Merged · Nov 18, 2026</span>
-              <a href="https://github.com/redis/go-redis/pull/4333" target="_blank" rel="noopener" data-i18n="prLink1">PR #4333 (closes #4332) ↗</a>
-            </div>
-          </div>
-        </details>
-
-        <!-- 6. go-task (Nov 6) -->
-        <details class="case-item">
-          <summary>
-            <div class="case-sum-main">
-              <div class="case-meta-row">
-                <span class="case-proj">GO-TASK / TASK</span>
-                <span class="case-star">16.4k★</span>
-                <span class="case-date">2026-11-06</span>
-              </div>
-              <h3 data-i18n="c2t">Optional remote includes errored out offline when uncached</h3>
-              <p class="case-brief" data-i18n="c2b">Moved optional offline cache check earlier into reader.go without swallowing nested required errors.</p>
-            </div>
-            <span class="case-chevron" aria-hidden="true">▾</span>
-          </summary>
-          <div class="case-content">
-            <div class="case-row"><span class="k" data-i18n="lblProblem">Problem</span><div class="v" data-i18n="c2p"></div></div>
-            <div class="case-row"><span class="k" data-i18n="lblCause">Root Cause</span><div class="v" data-i18n="c2q"></div></div>
-            <div class="case-row"><span class="k" data-i18n="lblFix">Fix</span><div class="v" data-i18n="c2r"></div></div>
-            <div class="case-foot">
-              <span class="merged" data-i18n="merged2">Merged · Nov 6, 2026</span>
-              <a href="https://github.com/go-task/task/pull/3081" target="_blank" rel="noopener" data-i18n="prLink2">PR #3081 (closes #3076) ↗</a>
-            </div>
-          </div>
-        </details>
-
-        <!-- 7. uber/kraken (Oct 27) -->
-        <details class="case-item">
-          <summary>
-            <div class="case-sum-main">
-              <div class="case-meta-row">
-                <span class="case-proj">UBER / KRAKEN</span>
-                <span class="case-star">6.8k★</span>
-                <span class="case-date">2026-10-27</span>
-              </div>
-              <h3 data-i18n="c3t">Reviving four TLS client tests skipped since 2019</h3>
-              <p class="case-brief" data-i18n="c3b">Fixed missing x509 SANs, opt-in EnableHTTPFallback, and wildcard binds; verified 20x under -race.</p>
-            </div>
-            <span class="case-chevron" aria-hidden="true">▾</span>
-          </summary>
-          <div class="case-content">
-            <div class="case-row"><span class="k" data-i18n="lblProblem">Problem</span><div class="v" data-i18n="c3p"></div></div>
-            <div class="case-row"><span class="k" data-i18n="lblCause">Root Cause</span><div class="v" data-i18n="c3q"></div></div>
-            <div class="case-row"><span class="k" data-i18n="lblFix">Fix</span><div class="v" data-i18n="c3r"></div></div>
-            <div class="case-foot">
-              <span class="merged" data-i18n="merged3">Merged · Oct 27, 2026</span>
-              <a href="https://github.com/uber/kraken/pull/729" target="_blank" rel="noopener" data-i18n="prLink3">PR #729 (closes #230) ↗</a>
-            </div>
-          </div>
-        </details>
+          <button type="button" class="toggle-all-btn" id="archive-toggle" aria-expanded="false"></button>
+        </div>
+        <div class="repo-chips" id="repo-chips" role="tablist" aria-label="Filter by repository"></div>
+        <div class="archive-body" id="archive-body" hidden></div>
       </div>
     </section>
 
-    <!-- News & Activity -->
+    <!-- Activity -->
     <section id="activity">
       <div class="sec-head">
-        <div class="sec-label"><span data-i18n="secActivity">News &amp; Activity</span></div>
+        <div class="sec-label"><span data-i18n="secActivity">Activity</span></div>
       </div>
 
       <div class="activity-card" id="activity-wrap" hidden>
@@ -480,31 +267,6 @@
           <div class="legend"><span data-i18n="legendLess">Less</span> <i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> <span data-i18n="legendMore">More</span></div>
         </div>
       </div>
-
-      <ul class="news">
-        <li><span class="date">2026-12-25</span><span class="txt" data-i18n="news22"></span></li>
-        <li><span class="date">2026-12-25</span><span class="txt" data-i18n="news21"></span></li>
-        <li><span class="date">2026-12-25</span><span class="txt" data-i18n="news20"></span></li>
-        <li><span class="date">2026-12-24</span><span class="txt" data-i18n="news19"></span></li>
-        <li><span class="date">2026-12-24</span><span class="txt" data-i18n="news18"></span></li>
-        <li><span class="date">2026-12-23</span><span class="txt" data-i18n="news17"></span></li>
-        <li><span class="date">2026-12-23</span><span class="txt" data-i18n="news16"></span></li>
-        <li><span class="date">2026-12-22</span><span class="txt" data-i18n="news15"></span></li>
-        <li><span class="date">2026-12-22</span><span class="txt" data-i18n="news14"></span></li>
-        <li><span class="date">2026-12-16</span><span class="txt" data-i18n="news13"><b>PR merged into nats-io/nats.go</b>: fixed an OrderedConsumer permanently bricking after a failed Consume/Messages/Fetch start.</span></li>
-        <li><span class="date">2026-12-10</span><span class="txt" data-i18n="news12"></span></li>
-        <li><span class="date">2026-12-07</span><span class="txt" data-i18n="news11"></span></li>
-        <li><span class="date">2026-12-03</span><span class="txt" data-i18n="news10"></span></li>
-        <li><span class="date">2026-12-03</span><span class="txt" data-i18n="news9"></span></li>
-        <li><span class="date">2026-12-02</span><span class="txt" data-i18n="news8"></span></li>
-        <li><span class="date">2026-11-24</span><span class="txt" data-i18n="news7"></span></li>
-        <li class="news-extra" hidden><span class="date">2026-11-24</span><span class="txt" data-i18n="news6"></span></li>
-        <li class="news-extra" hidden><span class="date">2026-11-18</span><span class="txt" data-i18n="news1"></span></li>
-        <li class="news-extra" hidden><span class="date">2026-11-16</span><span class="txt" data-i18n="news2"></span></li>
-        <li class="news-extra" hidden><span class="date">2026-11-06</span><span class="txt" data-i18n="news4"></span></li>
-        <li class="news-extra" hidden><span class="date">2026-10-27</span><span class="txt" data-i18n="news5"></span></li>
-      </ul>
-      <button type="button" class="news-more-btn" id="news-toggle">Show earlier updates (5)</button>
 
       <div class="events" id="events" hidden>
         <div class="ev-title" data-i18n="eventsTitle">Recent GitHub Activity</div>
@@ -537,6 +299,7 @@
   </main>
 </div>
 
+<script src="./data/contributions.js" defer></script>
 <script src="./app.js" defer></script>
 </body>
 </html>
