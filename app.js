@@ -181,7 +181,7 @@
 
       /* Archive */
       archiveTitle: "全部已合并 PR 归档",
-      archiveSub: "共 {repos} 个上游项目 · {prs} 个已合并 PR · 按仓库分组",
+      archiveSub: "共 {repos} 个上游项目 · {prs} 个已合并 PR",
       archiveExpand: "展开归档 ▾",
       archiveCollapse: "收起归档 ▴",
       chipAll: "全部 ({n})",
@@ -448,9 +448,8 @@
             "<span class=\"archive-pr-meta\">" +
               "<a class=\"archive-pr-num\" href=\"" + pr.url + "\" target=\"_blank\" rel=\"noopener\">#" + pr.number + "</a>" +
               "<span class=\"archive-pr-date\">" + pr.mergedAt + "</span>" +
-              badge +
             "</span>" +
-            "<span class=\"archive-pr-desc\">" + desc + "</span>" +
+            "<span class=\"archive-pr-desc\">" + desc + badge + "</span>" +
           "</li>"
         );
       }).join("");
@@ -504,6 +503,12 @@
       : contribData.streak + (contribData.streak === 1 ? " day" : " days");
     document.getElementById("stat-max").textContent = contribData.maxDay;
     document.getElementById("activity-wrap").hidden = false;
+    var gridScroll = document.querySelector("#activity-wrap .grid-scroll");
+    if (gridScroll) {
+      requestAnimationFrame(function () {
+        gridScroll.scrollLeft = gridScroll.scrollWidth;
+      });
+    }
   }
 
   function relTime(iso) {
@@ -538,7 +543,8 @@
         var verb = (merged || act === "merged") ? "合并" : act === "opened" ? "打开" : act === "closed" ? "关闭" : act;
         return verb + "了 <b>" + repo + "</b> 的 PR #" + ev.payload.number;
       }
-      return (merged ? "Merged" : act === "opened" ? "Opened" : act) + " PR #" + ev.payload.number + " in <b>" + repo + "</b>";
+      var verbEn = (merged || act === "merged") ? "Merged" : act === "opened" ? "Opened" : act === "closed" ? "Closed" : (act ? act.charAt(0).toUpperCase() + act.slice(1) : "Updated");
+      return verbEn + " PR #" + ev.payload.number + " in <b>" + repo + "</b>";
     }
     if (ev.type === "IssuesEvent") {
       var opened = ev.payload.action === "opened";
@@ -553,9 +559,12 @@
 
   function renderEvents() {
     if (!eventsData) return;
+    var sorted = eventsData.slice().sort(function (a, b) {
+      return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
+    });
     var merged = [];
-    for (var i = 0; i < eventsData.length; i++) {
-      var ev = eventsData[i];
+    for (var i = 0; i < sorted.length; i++) {
+      var ev = sorted[i];
       var repo = ev.repo && ev.repo.name;
       if (!repo) continue;
       if (ev.type === "PushEvent" && merged.length && merged[merged.length - 1].type === "PushEvent" && merged[merged.length - 1].repo.name === repo) {
@@ -687,25 +696,35 @@
     });
   });
 
-  /* Scroll Spy */
+  /* Scroll Spy (deterministic single-active) */
   var navLinks = Array.prototype.slice.call(document.querySelectorAll("#sidenav a"));
   var navMap = {};
   navLinks.forEach(function (a) { navMap[a.getAttribute("href").slice(1)] = a; });
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          navLinks.forEach(function (a) { a.classList.remove("active"); });
-          var a = navMap[e.target.id];
-          if (a) a.classList.add("active");
+  var spyIds = ["projects", "cases", "activity", "contact"];
+  var spyRaf = null;
+  function updateScrollSpy() {
+    spyRaf = null;
+    var activeId = null;
+    if (window.scrollY >= 100) {
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+        activeId = "contact";
+      } else {
+        var threshold = window.innerHeight * 0.35;
+        for (var i = 0; i < spyIds.length; i++) {
+          var el = document.getElementById(spyIds[i]);
+          if (el && el.getBoundingClientRect().top <= threshold) {
+            activeId = spyIds[i];
+          }
         }
-      });
-    }, { rootMargin: "-28% 0px -62% 0px" });
-    ["projects", "cases", "activity", "contact"].forEach(function (id) {
-      var el = document.getElementById(id);
-      if (el) io.observe(el);
-    });
+      }
+    }
+    navLinks.forEach(function (a) { a.classList.remove("active"); });
+    if (activeId && navMap[activeId]) navMap[activeId].classList.add("active");
   }
+  window.addEventListener("scroll", function () {
+    if (spyRaf == null) spyRaf = requestAnimationFrame(updateScrollSpy);
+  }, { passive: true });
+  updateScrollSpy();
 
   /* Initial Render */
   applyTheme(THEME);

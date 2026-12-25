@@ -865,7 +865,7 @@ section {
   font-family: var(--font-mono);
   font-size: 12.5px;
   font-weight: 700;
-  min-width: 52px;
+  min-width: 66px;
   white-space: nowrap;
 }
 .archive-pr-date {
@@ -887,6 +887,8 @@ section {
   background: var(--orange-dim);
   border-radius: 999px;
   padding: 1px 7px;
+  margin-left: 6px;
+  vertical-align: 1px;
   white-space: nowrap;
 }
 
