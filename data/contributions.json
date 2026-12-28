@@ -152,6 +152,16 @@
       "stars": "40.1k",
       "prs": [
         {
+          "number": 7306,
+          "url": "https://github.com/Tencent/WeKnora/pull/7306",
+          "closes": "#7268",
+          "mergedAt": "2026-12-28",
+          "summary": {
+            "en": "Batch session delete now submits the selected session IDs instead of calling delete-all, so sessions that were never loaded are no longer wiped.",
+            "cn": "修复批量删除会话全选时走 delete-all 接口的问题，改为只提交当前来源已加载的选中会话 ID，未加载的会话不再被误删"
+          }
+        },
+        {
           "number": 7281,
           "url": "https://github.com/Tencent/WeKnora/pull/7281",
           "closes": "#7245",
