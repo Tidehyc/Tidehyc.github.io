@@ -145,6 +145,25 @@
       ]
     },
     {
+      "id": "weknora",
+      "repo": "Tencent/WeKnora",
+      "shortName": "WeKnora",
+      "url": "https://github.com/Tencent/WeKnora",
+      "stars": "40.1k",
+      "prs": [
+        {
+          "number": 7281,
+          "url": "https://github.com/Tencent/WeKnora/pull/7281",
+          "closes": "#7245",
+          "mergedAt": "2026-12-28",
+          "summary": {
+            "en": "Source preview now highlights every chunk loaded by <code>read_document</code> in the Markdown body, not just the first chunk.",
+            "cn": "修复原文预览只高亮首个分块的问题，read_document 加载的每个分块都会在 Markdown 正文实际高亮"
+          }
+        }
+      ]
+    },
+    {
       "id": "llama-swap",
       "repo": "mostlygeek/llama-swap",
       "shortName": "llama-swap",
