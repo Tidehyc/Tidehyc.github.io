@@ -9,6 +9,16 @@ window.OSS_DATA = {
       "stars": "396k",
       "prs": [
         {
+          "number": 231959,
+          "url": "https://github.com/openclaw/openclaw/pull/231959",
+          "closes": "#231949",
+          "mergedAt": "2026-12-28",
+          "summary": {
+            "en": "Usage query suggestions on the phone layout no longer replace a completed search term after a trailing space.",
+            "cn": "修复手机版 Usage 查询建议在已完成搜索词加空格后仍出现、点选会替换掉已完成词的问题"
+          }
+        },
+        {
           "number": 232745,
           "url": "https://github.com/openclaw/openclaw/pull/232745",
           "closes": "#232730",
