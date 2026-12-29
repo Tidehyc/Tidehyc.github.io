@@ -174,6 +174,24 @@
       ]
     },
     {
+      "id": "rust-sdk",
+      "repo": "modelcontextprotocol/rust-sdk",
+      "shortName": "rust-sdk",
+      "url": "https://github.com/modelcontextprotocol/rust-sdk",
+      "stars": "4.3k",
+      "prs": [
+        {
+          "number": 1714,
+          "url": "https://github.com/modelcontextprotocol/rust-sdk/pull/1714",
+          "mergedAt": "2026-12-29",
+          "summary": {
+            "en": "Server-cancelled subscriptions with a full notification buffer now end cleanly as <code>Cancelled</code> instead of surfacing an abrupt error and a redundant client-side cancellation.",
+            "cn": "修复服务端取消订阅且通知缓冲区已满时误报 Abrupt 错误并回发多余取消通知的问题，改为以 Cancelled 干净结束"
+          }
+        }
+      ]
+    },
+    {
       "id": "llama-swap",
       "repo": "mostlygeek/llama-swap",
       "shortName": "llama-swap",
