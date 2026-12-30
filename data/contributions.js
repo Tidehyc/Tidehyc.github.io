@@ -175,6 +175,25 @@ window.OSS_DATA = {
       ]
     },
     {
+      "id": "pulumi",
+      "repo": "pulumi/pulumi",
+      "shortName": "pulumi",
+      "url": "https://github.com/pulumi/pulumi",
+      "stars": "26.1k",
+      "prs": [
+        {
+          "number": 26353,
+          "url": "https://github.com/pulumi/pulumi/pull/26353",
+          "closes": "#26347",
+          "mergedAt": "2026-12-30",
+          "summary": {
+            "en": "Fixed <code>joinStore.Values()</code> iterator reuse and a concurrent-iteration data race that could crash with concurrent map writes.",
+            "cn": "修复 <code>joinStore.Values()</code> 迭代器复用失效与并发迭代 data race，避免并发 map 写崩溃"
+          }
+        }
+      ]
+    },
+    {
       "id": "rust-sdk",
       "repo": "modelcontextprotocol/rust-sdk",
       "shortName": "rust-sdk",
